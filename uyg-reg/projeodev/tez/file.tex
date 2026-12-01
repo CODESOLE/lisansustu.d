@@ -8,6 +8,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[turkish]{babel}
 \usepackage[titles]{tocloft}
+\usepackage{cleveref}
 
 \title{Yüksek Boyutlu Veri Setlerinde PCR (Principal Component Regression) Temel Bileşen Regresyonun Tahminsel Gücünün Değerlendirilmesi}
 \author{Caner SELÇUK}
@@ -52,62 +53,62 @@ X $n \times p$'lik bir tasarım matriksi olsun. n gözlem saysını (satır say�
 
 $\bar{\textbf{x}}$ elemanları X matriksinin sütunlarının örneklem ortalaması olan $p \times 1$'lik bir vektör olsun. Aşağıdaki gösterimde i her bir örneklemi, j ise her bir tahmin edici sütununu temsil etmektedir.
 
-\[
+\begin{equation} \label{eq_1}
   \boldsymbol{\bar{x}}_j = \frac{1}{n} \sum_{i=1}^{n} X_{ij}
-\]
+\end{equation}
 
 $\boldsymbol{1}_n$ $n \times 1$'lik birlerden oluşan vektörü temsil etsin. $\boldsymbol{X}_c$ her sütunun ortalamasından çıkarılmış, merkezileştirilmiş tasarım matriksini göstersin.
 
-\[
+\begin{equation} \label{eq_2}
   \mathbf{X}_c = \mathbf{X} - \mathbf{1}_n \boldsymbol{\bar{\textbf{x}}}^\top
-\]
+\end{equation}
 
 Merkezileştirmeden sonra standartlaştırma yapılır. Tahmin edicilerin örneklem standart sapması $p \times 1$'lik bir vektör olsun. Diyagonal formda $\boldsymbol{D}=diag(s)$ yazarsak. $D$ matriksi $p \times p$'lik tahmin edicilerin örneklem standart sapmaları köşegenlerinde olan bir diyagonal matriks olur. Standartlaştırılmış $\textbf{X}_c$ matriksi $\textbf{X}_s$ olarak gösterilsin. $\mathbf{X}_c$ tasarım matriksinin her bir sütunun kendisiyle iç çarpımı, o sütunun tekil değerinin karesine eşittir.
 
-\[
+\begin{equation} \label{eq_3}
 \sigma_j^2 = x_j^\top x_j
-\]
+\end{equation}
 
-\[
+\begin{equation} \label{eq_4}
 s_j = \sqrt{\frac{\sigma_j^2}{n-1}} = \sqrt{\frac{x_j^\top x_j}{n-1}}
-\]
+\end{equation}
 
 
-\[
+\begin{equation} \label{eq_5}
 D_{p \times p} = \begin{bmatrix}
 s_1 & 0 & \cdots & 0 \\
 0 & s_2 & \cdots & 0 \\
 \vdots & \vdots & \ddots & \vdots \\
 0 & 0 & \cdots & s_p
 \end{bmatrix}
-\]
+\end{equation}
 
-\[
+\begin{equation} \label{eq_6}
   \mathbf{X}_s = \mathbf{X}_c \mathbf{D}^{-1}
-\]
+\end{equation}
 
 \newpage
 
 Merkezileştirilmiş ve standartlaştırılmış $\mathbf{X}_s$ tasarım matriksi SVD için girdi olarak kullanılır. Elde edilecek regresyon modelinin doğru bir kesim değerine sahip olabilmesi için hedef değişkeni $y$ içinde merkezileştirme yapılır. Hedef değişkeni merkezileştirme, kesim noktasını tahmin etme ile  tahmin edicilerin eğimlerini tahmin etme sürecini ayrıştırıyor. $\bar{\mathbf{y}}$ hedef değişkenin ortalaması olsun. $y_c$ ise hedef değişkeninden ortalama değerlerden çıkarılmış, merkezileştirilmiş vektörü göstersin. Hedef değişken asıl ilgilenilen ölçüm olduğundan ona standartlaştırma yapılmıyor.
 
-\[
+\begin{equation} \label{eq_7}
   \mathbf{y_c} = \mathbf{y} - \bar{\mathbf{y}}\mathbf{1}_n
-\]
+\end{equation}
 
 Singular Value Decomposition (SVD) güçlü ve nümerik olarak stabil sonuç veren bir matrikleri ayrıştırma yöntemidir. Veri matriksi standardize edilmiş $n \times p$'lik $\mathbf{X}_s$ SVD ayrışımı şu şekilde tanımlanır:
 
-\[
+\begin{equation} \label{eq_8}
   \mathbf{X}_s = \mathbf{U\Sigma V^\top}
-\]
+\end{equation}
 
 Burada $\mathbf{U}$ $n \times n$'lik ortogonal matriks($\mathbf{U}^\top\mathbf{U}=\mathbf{U}\mathbf{U}^\top=\mathbf{I}$), $\mathbf{\Sigma}$ $n \times p$'lik dikdörtgen boyutunda diyagonal özdeğer matriksi ve $\mathbf{V^\top}$ $p \times p$'lik ortogonal özvektör matriksin transpozudur($\mathbf{V}^\top\mathbf{V}=\mathbf{V}\mathbf{V}^\top=\mathbf{I}$). $\mathbf{U}$ matriksinin sütunları $\mathbf{u_1}, \mathbf{u_2}, \cdots, \mathbf{u_n}$ $\mathbf{X}_s$'in sol tekil vektörleridir. Aynı şekilde $\mathbf{V}$'in sütunları $\mathbf{v_1}, \mathbf{v_2}, \cdots, \mathbf{v_n}$ $\mathbf{X}_s$'in sağ tekil vektörleridir. $\mathbf{V}$ matriksindeki her j'inci sütun vektörü j'inci temel bileşen vektörünü ifade etmektedir($\mathbf{v}_j=\text{PC}_j$). $\mathbf{\Sigma}$ ise $\mathbf{X}_s$'in rankı $r$ kadar olan($\text{r}=\text{rank}(\mathbf{X}_s)$) $\sigma_1, \sigma_2,\cdots, \sigma_r$($\sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r$) negative olmayan ve büyükten küçüğe sıralanmış diyagonal dikdörtgen tekil değerler matriksdir. SVD temel olarak herhangi bir matriksi üç temel basit dönüşüm şeklinde ifade edildiğini söyler. Önce rotasyon veya yansıma sonra ölçeklendirme veya kesme(shearing)  ve son olarak tekrar rotasyon veya yansıma. SVD, PCA'ın temel yöntemidir. SVD, bir matriksi, kare matriks olsun veya olmasın, varyasyon derecesine göre ayrıştırmaya yarar ve matriksi bu parçaların lineer kombinasyonu şeklinde ifade etmemizi sağlar.
 
-\[
-\mathbf{X}_s = \sigma_1 \mathbf{u}_1 \mathbf{v}_1^\top
+\begin{equation} \label{eq_9}
+  \mathbf{X}_s = \sigma_1 \mathbf{u}_1 \mathbf{v}_1^\top
   + \sigma_2 \mathbf{u}_2 \mathbf{v}_2^\top
   + \cdots
   + \sigma_r \mathbf{u}_r \mathbf{v}_r^\top
-\]
+\end{equation}
 
 Böylece yorumlanabilirliğini arttırır. Daha sonra aşağıda anlatılacağı gibi bu bileşenleri matriksdeki özniteliklerdeki varyasyonlardan ne kadar sorumlu olduğuna göre seçip boyut indirgemesi sağlanır. Diğer bileşenler atılır.
 
@@ -115,11 +116,12 @@ Böylece yorumlanabilirliğini arttırır. Daha sonra aşağıda anlatılacağı
 
 Temel bileşen eksenleri, merkezileştirilimiş tasarım matriksindeki veri noktalarının eksene iz düşümünden kaynaklanan varyasyonu maksimize edicek seçilde dönüştürülür. Diğer bir değişle PCA bir varyasyon maksimizasyon problemi gibi düşünebiliriz. $\Sigma$ varyans-kovaryans matriksi, $p$ tahmin edici sayısı, $x_i$ i' inci gözlem nokta verisini(yani standartlaştırılmış veri matriksi $\mathbf{X}_s$'te i'inci satırı), $\mathbf{w}$ ise p boyutlu uzayda birim vektör olmak üzere:
 
-\begin{align*}
-  \mathbf{S} &= \frac{1}{n-1}\mathbf{X}_s^\top\mathbf{X}_s \\[1em]
-  \max_{\mathbf{w}_1 \in \mathbb{R}^p} \operatorname{Var}(\mathbf{X}_s\mathbf{w}_1) &= \frac{1}{n-1}\sum_{i=1}^{n} (\mathbf{w}_1^\top \mathbf{x}_i)^2 = \max_{\mathbf{w}_1 \in \mathbb{R}^p} \mathbf{w}_1^\top \mathbf{S} \mathbf{w}_1 = \lambda_1 \\[1em]
+\begin{align}
+  \label{eq_10}
+  \mathbf{S} &= \frac{1}{n-1}\mathbf{X}_s^\top\mathbf{X}_s \\[1em] \label{eq_11}
+  \max_{\mathbf{w}_1 \in \mathbb{R}^p} \operatorname{Var}(\mathbf{X}_s\mathbf{w}_1) &= \frac{1}{n-1}\sum_{i=1}^{n} (\mathbf{w}_1^\top \mathbf{x}_i)^2 = \max_{\mathbf{w}_1 \in \mathbb{R}^p} \mathbf{w}_1^\top \mathbf{S} \mathbf{w}_1 = \lambda_1 \\[1em] \label{eq_12}
   \text{s.t.} &\quad \Vert \mathbf{w}_1 \Vert_2 = 1, \quad \mathbf{w}_1^\top \mathbf{w}_1 = 1
-\end{align*}
+\end{align}
 
 Buradaki $\mathbf{w}_1$, $\mathbf{X}_s$'de varyasyonu en çok yakalayan birinci temel bileşen eksenini temsil eden birim vektördür. Bu eksenlerden $p$ adet vardır ve hepsi bir birine diktir ($\mathbf{w}_i \cdot \mathbf{w}_j=0$). $p$ boyutlu ve $n$ adet her bir gözlem noktasını $\mathbf{w}_i$ birim vektörü üzerine iz düşümünün büyüklüğünün karesini toplayarak birim verktörün o eğimdeki yakaladığı varyasonu hesaplıyoruz. Bu eksenler büyükten küçüğe doğru varyasyonu maksimize edicek şekilde hesaplanır($\text{PC}_1 \ge \text{PC}_2 \ge \cdots \ge \text{PC}_p$). Bu eksenlere temel bileşen yükleri veya temel yönlerde denir. Bu temel eksenler $p$ boyutlu tahmin edici uzayında veri kümesinin serpişme miktarını en çok yakaladığı eksenleri ifade eder.
 
@@ -127,20 +129,22 @@ Buradaki $\mathbf{w}_1$, $\mathbf{X}_s$'de varyasyonu en çok yakalayan birinci 
 
 Standartlaştırılmış $\mathbf{X}_s$ matriksinin toplam varyansı tekil değerlerinin toplamına eşittir. $i$'inci temel bileşen ekseninin açıkaldığı varyans miktarı $i$'inci bileşenin tekil değerinin karesine eşittir.
 
-\begin{gather*}
-  \operatorname{trace}(\mathbf{X}_s^\top\mathbf{X}_s) = \sum_{i=1}^{r} \sigma_i^2 \\[1em]
-  \operatorname{Var}(\text{PC}_i)=\sigma_i^2 \\[1em]
+\begin{gather}
+  \label{eq_13}
+  \operatorname{trace}(\mathbf{X}_s^\top\mathbf{X}_s) = \sum_{i=1}^{r} \sigma_i^2 \\[1em] \label{eq_14}
+  \operatorname{Var}(\text{PC}_i)=\sigma_i^2 \\[1em] \label{eq_15}
   \text{Var}(\text{PC}_j)(\%)=\frac{\sigma_j}{\sum_{i=1}^{p}\sigma_i}\times 100
-\end{gather*}
+\end{gather}
 
 Standartlaştırılmış $\mathbf{X}_s$ matriksinin SVD ayrışımını $\mathbf{X}_s = \mathbf{U\Sigma V^\top}$, örneklem kovaryans ifadesinde yerine koyarsak:
 
-\begin{align*}
-  \mathbf{S} &= \frac{1}{n-1}\mathbf{X}_s^\top\mathbf{X}_s \\[1em]
-  \mathbf{S} &= \frac{1}{n-1}(V\Sigma^{\top}U^{\top})(U\Sigma V^{\top}) \\[1em]
-               &=\frac{1}{n-1}V\Sigma^{\top}\Sigma V^{\top} \\[1em]
+\begin{align}
+  \label{eq_16}
+  \mathbf{S} &= \frac{1}{n-1}\mathbf{X}_s^\top\mathbf{X}_s \\[1em] \label{eq_17}
+  \mathbf{S} &= \frac{1}{n-1}(V\Sigma^{\top}U^{\top})(U\Sigma V^{\top}) \\[1em] \label{eq_18}
+               &=\frac{1}{n-1}V\Sigma^{\top}\Sigma V^{\top} \\[1em] \label{eq_19}
                &=\frac{1}{n-1}V\Sigma^2 V^{\top}
-\end{align*}
+\end{align}
 
 $\Sigma^{\top}\Sigma$ matriksi $p \times p$'lik köşegen matriksi olduğundan çarpımları $\Sigma^2$ matriksini verir ve köşegenleri tekil değerlerin karesidir ($\sigma^2$).
 
@@ -148,9 +152,10 @@ $\Sigma^{\top}\Sigma$ matriksi $p \times p$'lik köşegen matriksi olduğundan �
 
 Her bir bileşene denk gelen özdeğer ise:
 
-\begin{gather*}
+\begin{equation}
+  \label{eq_20}
   \lambda_j=\frac{\sigma_j^2}{n-1}
-\end{gather*}
+\end{equation}
 
 Temel bileşen eksenleri, örneklem kovaryans matriksine($\mathbf{S}$) (veya bu durumda standartlaştırılmış tasarım matriksine) denk gelen özvektörlerdir ve bu özvektörlere bağlı özdeğerler o temel bileşen eksenin açıkladığı varyansı ifade eder.
 
@@ -158,7 +163,8 @@ Temel bileşen eksenleri, örneklem kovaryans matriksine($\mathbf{S}$) (veya bu 
 
 Temel bileşen eksenlerinin doğrultusu hesaplandıktan sonra o temel bileşen eksenine ait skorlar hesaplanabilir. Skorlar $j$'inci temel eksen olan $\mathbf{v}_j$ vektörünün üzerine $\mathbf{x}_i$'inci gözlem noktasını ($\mathbf{X}_s$'in $i$'inci satır vektörünü) ifade eden vektörün iz düşümü alınarak hesaplanır. Tüm temel bileşen skorlarını tutan matrikse $\mathbf{Z}$ dersek, veri matriksi $\mathbf{X}_s$'yi temel eksenleri sütun vektör olarak tutan $\mathbf{V}$'nin üzerine iz düşümünü, SVD kullanarak matriks formatında şu şekilde ifade edebiliriz:
 
-\begin{align*}
+\begin{align}
+  \label{eq_21}
   \mathbf{Z} &= \mathbf{X}_s \mathbf{V}= \begin{bmatrix}
 \rule[0.5ex]{1.5em}{0.4pt} & \mathbf{x_1} & \rule[0.5ex]{1.5em}{0.4pt} \\
 & \vdots & \\
@@ -168,39 +174,29 @@ Temel bileşen eksenlerinin doğrultusu hesaplandıktan sonra o temel bileşen e
 | & & | \\
 \mathbf{v_1} & \cdots & \mathbf{v_n} \\
 | & & |
-\end{bmatrix} \\[1em]
-             &=(\mathbf{U}\Sigma \mathbf{V^\top})\mathbf{V} \\[1em]
+\end{bmatrix} \\[1em] \label{eq_22}
+             &=(\mathbf{U}\Sigma \mathbf{V^\top})\mathbf{V} \\[1em] \label{eq_23}
              &=\mathbf{U}\Sigma
-\end{align*}
+\end{align}
 
-%https://youtu.be/J337yXxTevs?si=RXu1awXV6ZZI8V2B
-%https://youtu.be/ZnCjNL-y27Y?si=D6zZmUz8LMxLlsNq
-%
-%PCA is related to **both** eigendecomposition and SVD—they’re two ways to compute it.
-%
-%- **Eigendecomposition:** PCA finds the eigenvectors of the data’s covariance matrix. These eigenvectors are the principal directions; their eigenvalues measure the variance along those directions.
-%- **SVD:** If $\(X\)$ is the mean-centered data matrix, write $\(X = U\Sigma V^\top\)$. The columns of $\(V\)$ are the principal directions, and the variances are the squared singular values divided by the number of samples minus one.
-%
-%In practice, SVD is often used because it can be more numerically stable and avoids explicitly forming the covariance matrix.
-%
-%general real matrix:
-%eigenvalues maybe complex
-%eigenvectors maybe induced rank reduction(must be 2 eigenvector but there is only 1)
-%directions of eigenvectors may not be perpendicular.
-%
-%(QDQT)real symmetric matrix (variance-covariance matrix): symmetric matrices always diagonalizable.
-%eigenvalues alyways real
-%eigenvectors always exits and orthonormal qTq=I
-%directions of eigenvectors always perpendicular (eigenbasis).
-%
-%**which one you use depends on the shape of \(X\)** and what you need.
-%
-%Assume \(X\) is mean-centered, with **\(n\) rows for samples and \(p\) columns for features**:
-%
-%- \(X^\top X/(n-1)\) is the **feature covariance matrix** (\(p\times p\)). Its eigenvectors give the principal directions in feature space. This is the standard covariance-matrix approach.
-%- \(XX^\top\) is an **\(n\times n\) sample Gram matrix**. It is useful when there are many more features than samples (\(p\gg n\)); its nonzero eigenvalues match those of \(X^\top X\). You can recover a feature-space principal direction \(v\) from a sample-space eigenvector \(u\) using \(v = X^\top u/\sqrt{\lambda}\) (for nonzero eigenvalue \(\lambda\); scaling depends on the covariance convention).
+$\mathbf{Z}$ matriksinin \cref{eq_21} $i$'inci sütun vektörü, $n$ adet gözlemin $i$'inci temel bileşen eksenin skorlarını (projekte edilmiş noktaları) içerir ($z_i = \sigma_i u_i$).
 
-%You generally **don’t need to calculate both**. Use \(X^\top X\) when it’s smaller; use \(XX^\top\) when it’s smaller. SVD computes the same PCA directions without explicitly forming either matrix.
+
+\begin{figure*}[htbp]
+    \centering
+\includegraphics[width=\linewidth, height=0.22\textheight, keepaspectratio]{/home/cx/Pictures/20261128_134443_grim.png}
+    \caption{Jolliffe, fig.1.1 ve fig.1.2: İki bağımsız değişkenin korelasyonlu veri noktaları grafiği vs temel eksenlere dönüştürülmüş korelasyonsuz hali.}
+    \label{fig:PC}
+\end{figure*}
+
+Bu yeni temel eksenler, regresyon modeli için korelasyonsuz yeni bir veri seti oluşturuyor. $\mathbf{Z}$ matriksinin her bir sütunu bir biriyle ortogonaldır. Bu yeni korelasyonsuz yeni eksenler regresyon modeli için ideal tahmin edicilerdir.
+
+\vspace{1.5em}
+
+PCR'ın arkasındaki ana fikir boyut indirgemedir.  Bu aşamadan sonra boyut indirgeme için $k$ adet bileşeni tutup gerisini atmaktır. Bu $k$ adeti seçerken genel olarak şu yöntemler izlenir, bağımsız değişkenler uzayında varyansı en fazla \%90-\%95 açıklayan (ilgili yüzdeliğe denk gelen kümülatif varyansa karşılık gelen özdeğerler ve onların temel eksenleri) ilk $k$ bileşen seçilir yada çapraz-doğrulama (Cross-Validation) uygulayarak hiper-parametre ince ayarı (Hyper-parameter tuning) uygulayıp Dirsek yöntemi (Elbow) ile en az MSE değerini veren ve daha azaltmayan en küçük $k$ değeri seçilir. Eğer seçilen $k$ değeri $k < d$ ise yapılacak olan regresyon modeli basit çoklu regresyonla karşılaştırınca çoklu doğrusallıktan daha az etkilenir (Ayrıca temel eksenlerin birbirine dik olmasından). Bu veri kümesini yüksek boyutlu ($p$) tahmin edicili uzaydan daha az boyutlu ($k$) tahmin edici ile taranan alt uzaya iz düşümünü gerçekleştirir.
+
+% https://youtu.be/J337yXxTevs?si=RXu1awXV6ZZI8V2B
+% https://youtu.be/ZnCjNL-y27Y?si=D6zZmUz8LMxLlsNq
 
 \section{Bulgular}
 Present the main findings. Refer to tables and figures in the text.
