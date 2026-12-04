@@ -195,6 +195,35 @@ Bu yeni temel eksenler, regresyon modeli için korelasyonsuz yeni bir veri seti 
 
 PCR'ın arkasındaki ana fikir boyut indirgemedir.  Bu aşamadan sonra boyut indirgeme için $k$ adet bileşeni tutup gerisini atmaktır. Bu $k$ adeti seçerken genel olarak şu yöntemler izlenir, bağımsız değişkenler uzayında varyansı en fazla \%90-\%95 açıklayan (ilgili yüzdeliğe denk gelen kümülatif varyansa karşılık gelen özdeğerler ve onların temel eksenleri) ilk $k$ bileşen seçilir yada çapraz-doğrulama (Cross-Validation) uygulayarak hiper-parametre ince ayarı (Hyper-parameter tuning) uygulayıp Dirsek yöntemi (Elbow) ile en az MSE değerini veren ve daha azaltmayan en küçük $k$ değeri seçilir. Eğer seçilen $k$ değeri $k < d$ ise yapılacak olan regresyon modeli basit çoklu regresyonla karşılaştırınca çoklu doğrusallıktan daha az etkilenir (Ayrıca temel eksenlerin birbirine dik olmasından). Bu veri kümesini yüksek boyutlu ($p$) tahmin edicili uzaydan daha az boyutlu ($k$) tahmin edici ile taranan alt uzaya iz düşümünü gerçekleştirir.
 
+\vspace{1.5em}
+
+$\mathbf{U_k}$, $k$ bileşeni seçilmiş $n \times k$ boyutlu sol tekil vektör matriksi, $\mathbf{V_k}$, $k$ bileşeni seçilmiş $p \times k$ boyutlu sağ tekil vektör matriksi ve $\mathbf{\Sigma_k}$, $k$ temel bileşeni seçilmiş $k \times k$ boyutlu tekil değerler matriksini temsil etsin, $\mathbf{Z_k}$ ise ilk $k$ bileşenin skorlarını içeren $n \times k$ boyutlu matriks olsun:
+
+\begin{align}
+  \label{eq_24}
+  \mathbf{Z_k} &= \mathbf{X_s}\mathbf{V_k} = \mathbf{U_k\Sigma_k V_k^\top V_k} \\[1.5em]
+  \label{eq_25}
+               &=\mathbf{U_k}\mathbf{\Sigma_k}
+\end{align}
+
+Bu $\mathbf{Z_k}$ matriksi kurulucak regresyon modeli için yeni indirgenmiş veri matriksi olarak kullanılır. $\mathbf{Z_k}$ matriksinin sütunları $k$ adet korelasyonsuz temel bileşeni ifade eder ve $n \times k$ boyutludur ($k<p$). $\mathbf{Z_k}$ matriksin sütunları ortogonal olmasından dolayı $\mathbf{Z}_k^\top \mathbf{Z}_k$ matriks çarpımı köşegen matrikstir.
+
+\begin{equation}
+  \label{eq:26}
+  \mathbf{Z}_k^\top\mathbf{Z}_k=\Sigma_k^\top\mathbf{U}_k^\top\mathbf{U}_k\Sigma_k=\Sigma_k^\top\Sigma_k
+\end{equation}
+
+\begin{equation} \label{eq_27}
+\mathbf{Z}_k^\top\mathbf{Z}_k = \begin{bmatrix}
+\sigma_1^2 & 0 & \cdots & 0 \\
+0 & \sigma_2^2 & \cdots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \cdots & \sigma_k^2
+\end{bmatrix}
+\end{equation}
+
+Buradaki amaç çoklu doğrusallık barındıran orjinal $\mathbf{X}_s$ yerine, korelasyonsuz $\mathbf{Z_k}$ veri matriksiyle regresyon modeli oluşturmak. Boyutu indirgenmiş $\mathbf{Z_k}$ matriksi ile merkezileştirilmiş $\mathbf{y}_c$ yanıt vektörü, regresyon modeli oluşturmak için hazır. Regresyondan sonra sonuçları tekrardan orjinal tahmin edicilerin diline dönüştürülür.
+
 % https://youtu.be/J337yXxTevs?si=RXu1awXV6ZZI8V2B
 % https://youtu.be/ZnCjNL-y27Y?si=D6zZmUz8LMxLlsNq
 
