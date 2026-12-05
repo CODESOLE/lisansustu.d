@@ -209,7 +209,7 @@ $\mathbf{U_k}$, $k$ bileşeni seçilmiş $n \times k$ boyutlu sol tekil vektör 
 Bu $\mathbf{Z_k}$ matriksi kurulucak regresyon modeli için yeni indirgenmiş veri matriksi olarak kullanılır. $\mathbf{Z_k}$ matriksinin sütunları $k$ adet korelasyonsuz temel bileşeni ifade eder ve $n \times k$ boyutludur ($k<p$). $\mathbf{Z_k}$ matriksin sütunları ortogonal olmasından dolayı $\mathbf{Z}_k^\top \mathbf{Z}_k$ matriks çarpımı köşegen matrikstir.
 
 \begin{equation}
-  \label{eq:26}
+  \label{eq_26}
   \mathbf{Z}_k^\top\mathbf{Z}_k=\Sigma_k^\top\mathbf{U}_k^\top\mathbf{U}_k\Sigma_k=\Sigma_k^\top\Sigma_k
 \end{equation}
 
@@ -223,6 +223,25 @@ Bu $\mathbf{Z_k}$ matriksi kurulucak regresyon modeli için yeni indirgenmiş ve
 \end{equation}
 
 Buradaki amaç çoklu doğrusallık barındıran orjinal $\mathbf{X}_s$ yerine, korelasyonsuz $\mathbf{Z_k}$ veri matriksiyle regresyon modeli oluşturmak. Boyutu indirgenmiş $\mathbf{Z_k}$ matriksi ile merkezileştirilmiş $\mathbf{y}_c$ yanıt vektörü, regresyon modeli oluşturmak için hazır. Regresyondan sonra sonuçları tekrardan orjinal tahmin edicilerin diline dönüştürülür.
+
+\begin{equation}
+  \label{eq_28}
+  \mathbf{y}_c = \mathbf{Z}_k\gamma + \epsilon
+\end{equation}
+
+$\gamma$, $k \times 1$ boyutlu yeni regresyon tahmin edicilerin katsayılarını, $\epsilon$ $n \times 1$ boyutlu hata dağılım terimini ifade ediyor. Amaç hata kareleri minimize edicek  $\hat{\gamma}$ regresyon katsayılarını bulmak.
+
+\begin{equation}
+  \label{eq:29}
+  \mathbf{\hat{\gamma}} = (\mathbf{Z}_k^{\top} \mathbf{Z}_k)^{-1} \mathbf{Z}_k^{\top} \mathbf{y}_c
+\end{equation}
+
+\begin{equation}
+  \label{eq:30}
+  \arg\min_{\hat{\gamma}} \; (\mathbf{y}_c - \mathbf{Z}_k \mathbf{\hat{\gamma}})^\top (\mathbf{y}_c - \mathbf{Z}_k \mathbf{\hat{\gamma}})
+\end{equation}
+
+Elde edilen katsayılar vektörü $\mathbf{\hat{\gamma}}$ önemli bir ara sonuçtur. İndirgenmiş uzayda hedef değişkeni açıklamada faydalı olsada orjinal $p$ boyutlu uzayda her bir tahmin edicinin hedef değişkeni ne ölçüde tahmin ettiği bilinmez. Bu yorumlamayı yapabilmemiz için indirgenmiş uzaydaki katsayılar vektörünü ($\mathbf{\hat{\gamma}}$) tekrardan orjinal uzaya dönüştürmemiz gerekir. Bu son dönüşüm PCR yöntemin son aşamasıdır. Bize orjinal bağımsız değişkenlerin PCR katsayılar vektörü olan $\hat{\beta}_{\textbf{PCR}}$ verir.
 
 % https://youtu.be/J337yXxTevs?si=RXu1awXV6ZZI8V2B
 % https://youtu.be/ZnCjNL-y27Y?si=D6zZmUz8LMxLlsNq
