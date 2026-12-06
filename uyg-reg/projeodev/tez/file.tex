@@ -232,16 +232,29 @@ Buradaki amaç çoklu doğrusallık barındıran orjinal $\mathbf{X}_s$ yerine, 
 $\gamma$, $k \times 1$ boyutlu yeni regresyon tahmin edicilerin katsayılarını, $\epsilon$ $n \times 1$ boyutlu hata dağılım terimini ifade ediyor. Amaç hata kareleri minimize edicek  $\hat{\gamma}$ regresyon katsayılarını bulmak.
 
 \begin{equation}
-  \label{eq:29}
+  \label{eq_29}
   \mathbf{\hat{\gamma}} = (\mathbf{Z}_k^{\top} \mathbf{Z}_k)^{-1} \mathbf{Z}_k^{\top} \mathbf{y}_c
 \end{equation}
 
 \begin{equation}
-  \label{eq:30}
+  \label{eq_30}
   \arg\min_{\hat{\gamma}} \; (\mathbf{y}_c - \mathbf{Z}_k \mathbf{\hat{\gamma}})^\top (\mathbf{y}_c - \mathbf{Z}_k \mathbf{\hat{\gamma}})
 \end{equation}
 
 Elde edilen katsayılar vektörü $\mathbf{\hat{\gamma}}$ önemli bir ara sonuçtur. İndirgenmiş uzayda hedef değişkeni açıklamada faydalı olsada orjinal $p$ boyutlu uzayda her bir tahmin edicinin hedef değişkeni ne ölçüde tahmin ettiği bilinmez. Bu yorumlamayı yapabilmemiz için indirgenmiş uzaydaki katsayılar vektörünü ($\mathbf{\hat{\gamma}}$) tekrardan orjinal uzaya dönüştürmemiz gerekir. Bu son dönüşüm PCR yöntemin son aşamasıdır. Bize orjinal bağımsız değişkenlerin PCR katsayılar vektörü olan $\hat{\beta}_{\textbf{PCR}}$ verir.
+
+\vspace{1.5em}
+
+PCR modelinde tahmin edilen değerler ile orjinal tahmin ediciler ile tahmin edilen hedef değişkenler birbirine eşit olması gerektiğinden:
+
+\begin{align}
+  \label{eq_31}
+  \hat{\mathbf{y}}_{\textbf{PCR}} &= \mathbf{Z}_k \hat{\gamma} \\[1.5em]
+  \label{eq_32}
+  \hat{\mathbf{y}}_{\textbf{PCR}} &= \mathbf{X} \hat{\beta}_{\textbf{PCR}} \\[1.5em]
+  \label{eq_33}
+  \mathbf{Z}_k \hat{\gamma} &= \mathbf{X} \hat{\beta}_{\textbf{PCR}}
+\end{align}
 
 % https://youtu.be/J337yXxTevs?si=RXu1awXV6ZZI8V2B
 % https://youtu.be/ZnCjNL-y27Y?si=D6zZmUz8LMxLlsNq
