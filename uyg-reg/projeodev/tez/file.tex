@@ -57,20 +57,27 @@ $\bar{\textbf{x}}$ elemanları X matriksinin sütunlarının örneklem ortalamas
   \boldsymbol{\bar{x}}_j = \frac{1}{n} \sum_{i=1}^{n} X_{ij}
 \end{equation}
 
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{pca_centering.jpeg}
+  \caption{Merkezileştirilmiş tasarım matriksi.}
+  \label{fig:pca_center}
+\end{figure*}
+
 $\boldsymbol{1}_n$ $n \times 1$'lik birlerden oluşan vektörü temsil etsin. $\boldsymbol{X}_c$ her sütunun ortalamasından çıkarılmış, merkezileştirilmiş tasarım matriksini göstersin.
 
 \begin{equation} \label{eq_2}
   \mathbf{X}_c = \mathbf{X} - \mathbf{1}_n \boldsymbol{\bar{\textbf{x}}}^\top
 \end{equation}
 
-Merkezileştirmeden sonra standartlaştırma yapılır. Tahmin edicilerin örneklem standart sapması $p \times 1$'lik bir vektör olsun. Diyagonal formda $\boldsymbol{D}=diag(s)$ yazarsak. $D$ matriksi $p \times p$'lik tahmin edicilerin örneklem standart sapmaları köşegenlerinde olan bir diyagonal matriks olur. Standartlaştırılmış $\textbf{X}_c$ matriksi $\textbf{X}_s$ olarak gösterilsin. $\mathbf{X}_c$ tasarım matriksinin her bir sütunun kendisiyle iç çarpımı, o sütunun tekil değerinin karesine eşittir.
+Merkezileştirmeden sonra standartlaştırma yapılır. Tahmin edicilerin örneklem standart sapması $p \times 1$'lik bir vektör olsun. Diyagonal formda $\boldsymbol{D}=diag(s)$ yazarsak. $D$ matriksi $p \times p$'lik tahmin edicilerin örneklem standart sapmaları köşegenlerinde olan bir diyagonal matriks olur. Standartlaştırılmış $\textbf{X}_c$ matriksi $\textbf{X}_s$ olarak gösterilsin. $x_j$, merkezileştirilmiş tasarım matriksinin ($\mathbf{X}_c$) $j$'inci sütun vektörüdür.
 
 \begin{equation} \label{eq_3}
-\sigma_j^2 = x_j^\top x_j
+SS_j = x_j^\top x_j
 \end{equation}
 
 \begin{equation} \label{eq_4}
-s_j = \sqrt{\frac{\sigma_j^2}{n-1}} = \sqrt{\frac{x_j^\top x_j}{n-1}}
+s_j = \sqrt{\frac{SS_j}{n-1}} = \sqrt{\frac{x_j^\top x_j}{n-1}}
 \end{equation}
 
 
@@ -86,8 +93,6 @@ s_1 & 0 & \cdots & 0 \\
 \begin{equation} \label{eq_6}
   \mathbf{X}_s = \mathbf{X}_c \mathbf{D}^{-1}
 \end{equation}
-
-\newpage
 
 Merkezileştirilmiş ve standartlaştırılmış $\mathbf{X}_s$ tasarım matriksi SVD için girdi olarak kullanılır. Elde edilecek regresyon modelinin doğru bir kesim değerine sahip olabilmesi için hedef değişkeni $y$ içinde merkezileştirme yapılır. Hedef değişkeni merkezileştirme, kesim noktasını tahmin etme ile  tahmin edicilerin eğimlerini tahmin etme sürecini ayrıştırıyor. $\bar{\mathbf{y}}$ hedef değişkenin ortalaması olsun. $y_c$ ise hedef değişkeninden ortalama değerlerden çıkarılmış, merkezileştirilmiş vektörü göstersin. Hedef değişken asıl ilgilenilen ölçüm olduğundan ona standartlaştırma yapılmıyor.
 
@@ -114,7 +119,7 @@ Böylece yorumlanabilirliğini arttırır. Daha sonra aşağıda anlatılacağı
 
 \vspace{1.5em}
 
-Temel bileşen eksenleri, merkezileştirilimiş tasarım matriksindeki veri noktalarının eksene iz düşümünden kaynaklanan varyasyonu maksimize edicek seçilde dönüştürülür. Diğer bir değişle PCA bir varyasyon maksimizasyon problemi gibi düşünebiliriz. $\Sigma$ varyans-kovaryans matriksi, $p$ tahmin edici sayısı, $x_i$ i' inci gözlem nokta verisini(yani standartlaştırılmış veri matriksi $\mathbf{X}_s$'te i'inci satırı), $\mathbf{w}$ ise p boyutlu uzayda birim vektör olmak üzere:
+Temel bileşen eksenleri, merkezileştirilimiş tasarım matriksindeki veri noktalarının eksene iz düşümünden kaynaklanan varyasyonu maksimize edicek seçilde dönüştürülür. Diğer bir değişle PCA bir varyasyon maksimizasyon problemi gibi düşünebiliriz. $\mathbf{S}$ varyans-kovaryans matriksi, $p$ tahmin edici sayısı, $x_i$ i' inci gözlem nokta verisini(yani standartlaştırılmış veri matriksi $\mathbf{X}_s$'te i'inci satırı), $\mathbf{w}$ ise p boyutlu uzayda birim vektör olmak üzere:
 
 \begin{align}
   \label{eq_10}
@@ -127,13 +132,15 @@ Buradaki $\mathbf{w}_1$, $\mathbf{X}_s$'de varyasyonu en çok yakalayan birinci 
 
 \vspace{1.5em}
 
-Standartlaştırılmış $\mathbf{X}_s$ matriksinin toplam varyansı tekil değerlerinin toplamına eşittir. $i$'inci temel bileşen ekseninin açıkaldığı varyans miktarı $i$'inci bileşenin tekil değerinin karesine eşittir.
+Standartlaştırılmış $\mathbf{X}_s$ matriksinin temel eksenler boyunca toplam varyansı, tekil değerlerinin karesinin toplamının $n-1$'e bölümüne eşittir. $i$'inci temel bileşen ekseninin açıkaldığı varyans miktarı $i$'inci bileşenin tekil değerinin karesine eşittir.
 
 \begin{gather}
   \label{eq_13}
-  \operatorname{trace}(\mathbf{X}_s^\top\mathbf{X}_s) = \sum_{i=1}^{r} \sigma_i^2 \\[1em] \label{eq_14}
-  \operatorname{Var}(\text{PC}_i)=\sigma_i^2 \\[1em] \label{eq_15}
-  \text{Var}(\text{PC}_j)(\%)=\frac{\sigma_j}{\sum_{i=1}^{p}\sigma_i}\times 100
+  \operatorname{trace}(\mathbf{X}_s^\top\mathbf{X}_s) = \sum_{i=1}^{r} \sigma_i^2 \\[1em]
+  \label{eq_14}
+  \operatorname{Var}(\text{PC}_i)=\frac{\sigma_i^2}{n-1} \\[1em]
+  \label{eq_15}
+  \text{Var}(\text{PC}_j)(\%)=\frac{\sigma_j^2}{\operatorname{trace}(\mathbf{X}_s^\top\mathbf{X}_s)}\times 100= \frac{\lambda_j}{\sum_{i=1}^r \lambda_i} \times 100
 \end{gather}
 
 Standartlaştırılmış $\mathbf{X}_s$ matriksinin SVD ayrışımını $\mathbf{X}_s = \mathbf{U\Sigma V^\top}$, örneklem kovaryans ifadesinde yerine koyarsak:
@@ -143,10 +150,10 @@ Standartlaştırılmış $\mathbf{X}_s$ matriksinin SVD ayrışımını $\mathbf
   \mathbf{S} &= \frac{1}{n-1}\mathbf{X}_s^\top\mathbf{X}_s \\[1em] \label{eq_17}
   \mathbf{S} &= \frac{1}{n-1}(V\Sigma^{\top}U^{\top})(U\Sigma V^{\top}) \\[1em] \label{eq_18}
                &=\frac{1}{n-1}V\Sigma^{\top}\Sigma V^{\top} \\[1em] \label{eq_19}
-               &=\frac{1}{n-1}V\Sigma^2 V^{\top}
+               &=V \left(\frac{\Sigma^\top \Sigma}{n-1}\right) V^\top = V \Lambda V^\top
 \end{align}
 
-$\Sigma^{\top}\Sigma$ matriksi $p \times p$'lik köşegen matriksi olduğundan çarpımları $\Sigma^2$ matriksini verir ve köşegenleri tekil değerlerin karesidir ($\sigma^2$).
+$\Sigma^{\top}\Sigma$ matriksi $p \times p$'lik köşegen matriksi olduğundan çarpımları $\Sigma^2$ matriksini verir ve köşegenleri tekil değerlerin karesidir ($\sigma^2$). $\Lambda$ ise $p \times p$ boyutlu her bir temel bileşenin özdeğerlerinden ($\lambda_j$) oluşan köşegen matriksidir.
 
 \vspace{1.5em}
 
@@ -156,6 +163,10 @@ Her bir bileşene denk gelen özdeğer ise:
   \label{eq_20}
   \lambda_j=\frac{\sigma_j^2}{n-1}
 \end{equation}
+
+\[
+\text{Var}(X_s V) = \frac{\Sigma^\top \Sigma}{n - 1} = \begin{bmatrix} \frac{\sigma_1^2}{n-1} & 0 & \cdots & 0 \\ 0 & \frac{\sigma_2^2}{n-1} & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & \frac{\sigma_p^2}{n-1} \end{bmatrix} = \begin{bmatrix} \lambda_1 & 0 & \cdots & 0 \\ 0 & \lambda_2 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & \lambda_p \end{bmatrix} = \Lambda
+\]
 
 Temel bileşen eksenleri, örneklem kovaryans matriksine($\mathbf{S}$) (veya bu durumda standartlaştırılmış tasarım matriksine) denk gelen özvektörlerdir ve bu özvektörlere bağlı özdeğerler o temel bileşen eksenin açıkladığı varyansı ifade eder.
 
@@ -193,7 +204,7 @@ Bu yeni temel eksenler, regresyon modeli için korelasyonsuz yeni bir veri seti 
 
 \vspace{1.5em}
 
-PCR'ın arkasındaki ana fikir boyut indirgemedir.  Bu aşamadan sonra boyut indirgeme için $k$ adet bileşeni tutup gerisini atmaktır. Bu $k$ adeti seçerken genel olarak şu yöntemler izlenir, bağımsız değişkenler uzayında varyansı en fazla \%90-\%95 açıklayan (ilgili yüzdeliğe denk gelen kümülatif varyansa karşılık gelen özdeğerler ve onların temel eksenleri) ilk $k$ bileşen seçilir yada çapraz-doğrulama (Cross-Validation) uygulayarak hiper-parametre ince ayarı (Hyper-parameter tuning) uygulayıp Dirsek yöntemi (Elbow) ile en az MSE değerini veren ve daha azaltmayan en küçük $k$ değeri seçilir. Eğer seçilen $k$ değeri $k < d$ ise yapılacak olan regresyon modeli basit çoklu regresyonla karşılaştırınca çoklu doğrusallıktan daha az etkilenir (Ayrıca temel eksenlerin birbirine dik olmasından). Bu veri kümesini yüksek boyutlu ($p$) tahmin edicili uzaydan daha az boyutlu ($k$) tahmin edici ile taranan alt uzaya iz düşümünü gerçekleştirir.
+PCR'ın arkasındaki ana fikir boyut indirgemedir.  Bu aşamadan sonra boyut indirgeme için $k$ adet bileşeni tutup gerisini atmaktır. Bu $k$ adeti seçerken genel olarak şu yöntemler izlenir, bağımsız değişkenler uzayında varyansı en fazla \%90-\%95 açıklayan (ilgili yüzdeliğe denk gelen kümülatif varyansa karşılık gelen özdeğerler ve onların temel eksenleri) ilk $k$ bileşen seçilir yada çapraz-doğrulama (Cross-Validation) uygulayarak hiper-parametre ince ayarı (Hyper-parameter tuning) uygulayıp Dirsek yöntemi (Elbow) ile en az MSE değerini veren ve daha azaltmayan en küçük $k$ değeri seçilir. Eğer seçilen $k$ değeri $k < p$ ise yapılacak olan regresyon modeli basit çoklu regresyonla karşılaştırınca çoklu doğrusallıktan daha az etkilenir (Ayrıca temel eksenlerin birbirine dik olmasından). Bu veri kümesini yüksek boyutlu ($p$) tahmin edicili uzaydan daha az boyutlu ($k$) tahmin edici ile taranan alt uzaya iz düşümünü gerçekleştirir.
 
 \vspace{1.5em}
 
@@ -201,7 +212,7 @@ $\mathbf{U_k}$, $k$ bileşeni seçilmiş $n \times k$ boyutlu sol tekil vektör 
 
 \begin{align}
   \label{eq_24}
-  \mathbf{Z_k} &= \mathbf{X_s}\mathbf{V_k} = \mathbf{U_k\Sigma_k V_k^\top V_k} \\[1.5em]
+  \mathbf{Z_k} &= \mathbf{X_s}\mathbf{V_k} = (\mathbf{U \Sigma V^\top}) V_k \\[1.5em]
   \label{eq_25}
                &=\mathbf{U_k}\mathbf{\Sigma_k}
 \end{align}
@@ -304,23 +315,22 @@ $\mathbf{x_{\textbf{yeni}}}$, yeni tahmin noktası olan $p \times 1$ boyutlu bir
 Present the main findings. Refer to tables and figures in the text.
 
 \begin{table}[htbp]
-    \centering
-    \caption{Example results}
-    \label{tab:results}
-    \begin{tabular}{lcc}
-        \toprule
-        Measure & Group A & Group B \\
-        \midrule
-        Example measure & 1.23 & 4.56 \\
-        \bottomrule
-    \end{tabular}
+\centering
+\caption{Yüz Bileşenin İlk Dört Temel Bileşenin Kümülatif Varyansı}
+\label{tab:pca_cumvar}
+\begin{tabular}{lcccccc}
+\toprule
+& PC1 & PC2 & PC3 & PC4 \\
+\midrule
+Kümülatif Varyans & \%98.608 & \%99.482 & \%99.867 & \%99.991 \\
+\bottomrule
+\end{tabular}
 \end{table}
 
 \begin{figure}[htbp]
     \centering
-    % Replace with your image file:
-    \includegraphics[width=0.7\linewidth]{../plot}
-    \caption{Example figure caption.}
+    \includegraphics[width=0.7\linewidth]{scree_cum_plot.png}
+    \caption{Scree-Plot Grafiği ve Kümülatif Varyans Grafiği.}
     \label{fig:example}
 \end{figure}
 

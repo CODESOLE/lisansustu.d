@@ -15,28 +15,28 @@ Here is how to implement, optimize via cross-validation, and compare PLSR and PC
 
 #+BEGIN_SRC python :results output
 import numpy as np
+import pandas as pd
 from sklearn.decomposition import PCA
 from sklearn.cross_decomposition import PLSRegression
 from sklearn.linear_model import LinearRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import GridSearchCV, train_test_split
-from sklearn.metrics import r2_score
+from sklearn.metrics import r2_score, mean_squared_error
 
-# 1. Generate Synthetic High-Dimensional Data with Multicollinearity
-np.random.seed(42)
-n_samples, n_features = 100, 20
-X_latent = np.random.normal(size=(n_samples, 3))  # 3 true underlying signals
-# Project to 20 highly correlated features
-X = np.dot(X_latent, np.random.normal(size=(3, n_features))) + np.random.normal(scale=0.1, size=(n_samples, n_features))
-# Y depends heavily on the first latent structure
-y = X_latent[:, 0] * 5.0 + np.random.normal(scale=0.5, size=n_samples)
+df = pd.read_csv("tez/datasets/tecator/tecator.csv")
+# Convert byte-valued fields (often nominal/string attributes) to text
+for col in df.select_dtypes(include="object"):
+    df[col] = df[col].str.decode("utf-8")
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+X = df.iloc[:, 0:100].to_numpy().astype(float)
+y = df["fat"].astype(float)
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.1, random_state=42)
 
 # 2. Setup PCR Pipeline (PCA + OLS Linear Regression)
 pcr_pipeline = Pipeline([
-    ('scaler', StandardScaler()),
+#    ('scaler', StandardScaler()),
     ('pca', PCA()),
     ('regressor', LinearRegression())
 ])
@@ -51,10 +51,10 @@ param_grid_pcr = {'pca__n_components': range(1, 10)}
 param_grid_plsr = {'plsr__n_components': range(1, 10)}
 
 # 5. Grid Search Cross-Validation
-grid_pcr = GridSearchCV(pcr_pipeline, param_grid_pcr, cv=5, scoring='r2')
+grid_pcr = GridSearchCV(pcr_pipeline, param_grid_pcr, cv=10, scoring='neg_mean_squared_error')
 grid_pcr.fit(X_train, y_train)
 
-grid_plsr = GridSearchCV(plsr_pipeline, param_grid_plsr, cv=5, scoring='r2')
+grid_plsr = GridSearchCV(plsr_pipeline, param_grid_plsr, cv=10, scoring='neg_mean_squared_error')
 grid_plsr.fit(X_train, y_train)
 
 # 6. Evaluate Best Models
@@ -62,18 +62,14 @@ pcr_pred = grid_pcr.predict(X_test)
 plsr_pred = grid_plsr.predict(X_test)
 
 print(f"PCR - Best n_components: {grid_pcr.best_params_['pca__n_components']}")
-print(f"PCR - Test R2 Score: {r2_score(y_test, pcr_pred):.4f}\n")
+print(f"PCR - Test MSE Score: {mean_squared_error(y_test, pcr_pred):.4f}\n")
 
 print(f"PLSR - Best n_components: {grid_plsr.best_params_['plsr__n_components']}")
-print(f"PLSR - Test R2 Score: {r2_score(y_test, plsr_pred):.4f}")
+print(f"PLSR - Test MSE Score: {mean_squared_error(y_test, plsr_pred):.4f}")
 #+END_SRC
 
 #+RESULTS:
-: PCR - Best n_components: 8
-: PCR - Test R2 Score: 0.9835
-:
-: PLSR - Best n_components: 4
-: PLSR - Test R2 Score: 0.9851
+: 80535ee1-0f9d-42b1-968c-36d16c00ef6a
 
 * Robust Regression Methods
 
@@ -84,41 +80,6 @@ Designed to minimize the distorting impact of outliers and high-leverage points.
 
 ** Python Code Implementation (scikit-learn & statsmodels)
 This snippet shows how to implement Huber, RANSAC, and standard OLS to compare how they perform on a dataset contaminated with synthetic outliers.
-
-#+BEGIN_SRC python :results output
-import numpy as np
-import matplotlib.pyplot as plt
-from sklearn.linear_model import LinearRegression, HuberRegressor, RANSACRegressor
-import statsmodels.api as sm
-
-# 1. Create a clean linear dataset
-np.random.seed(10)
-X = np.linspace(0, 10, 100).reshape(-1, 1)
-y = 3.0 * X.squeeze() + np.random.normal(scale=1.5, size=100)
-
-# 2. Inject corrupting outliers (10% of data)
-y[::10] += 30.0
-
-# --- Implementation Using Scikit-Learn ---
-ols = LinearRegression().fit(X, y)
-huber = HuberRegressor(max_iter=1000).fit(X, y)
-ransac = RANSACRegressor(random_state=42).fit(X, y)
-
-print("--- Scikit-Learn Estimated Coefficients ---")
-print(f"True Slope: 3.000")
-print(f"OLS Slope (Sensitive): {ols.coef_[0]:.4f}")
-print(f"Huber Slope (Robust): {huber.coef_[0]:.4f}")
-print(f"RANSAC Slope (Robust): {ransac.estimator_.coef_[0]:.4f}\n")
-
-# --- Implementation Using Statsmodels (RLM - Robust Linear Model) ---
-# Statsmodels requires explicitly adding a constant column for intercepts
-X_sm = sm.add_constant(X)
-rlm_model = sm.RLM(y, X_sm, M=sm.robust.norms.HuberT())
-rlm_results = rlm_model.fit()
-
-print("--- Statsmodels RLM Summary ---")
-print(rlm_results.summary().tables[1])
-#+END_SRC
 
 * Statistical Interpretation & Metrics
 
@@ -139,48 +100,6 @@ print(rlm_results.summary().tables[1])
 
 ** Generating Comprehensive Regression Diagnostics with Statsmodels
 This script runs a multiple regression and prints out the F-statistic, $R^2$, and $p$-values needed to formally justify a model's validity.
-
-#+BEGIN_SRC python :results output
-import numpy as np
-import statsmodels.api as sm
-
-# Generate dummy regression data
-np.random.seed(42)
-X = np.random.normal(size=(100, 2))
-y = 1.5 * X[:, 0] - 2.0 * X[:, 1] + np.random.normal(scale=1.0, size=100)
-
-# Add constant intercept vector
-X = sm.add_constant(X)
-
-# Fit OLS
-model = sm.OLS(y, X)
-results = model.fit()
-
-# Extract parameters dynamically for verbal justification scripts
-r2 = results.rsquared
-f_pvalue = results.f_pvalue
-f_stat = results.fvalue
-
-print(f"Model Diagnostic Extraction:")
-print(f"----------------------------")
-print(f"R-squared: {r2:.4f}")
-print(f"F-statistic: {f_stat:.2f}")
-print(f"F-statistic Prob (p-value): {f_pvalue:.4e}")
-print("\nVerbal Justification Text:")
-print(f"Our model yields an R2 of {r2:.4f}, meaning it explains {r2*100:.1f}% of the variance. ")
-print(f"Because the F-statistic p-value is {f_pvalue:.4e} (< 0.05), the model is highly significant.")
-#+END_SRC
-
-#+RESULTS:
-: Model Diagnostic Extraction:
-: ----------------------------
-: R-squared: 0.8548
-: F-statistic: 285.51
-: F-statistic Prob (p-value): 2.2720e-41
-:
-: Verbal Justification Text:
-: Our model yields an R2 of 0.8548, meaning it explains 85.5% of the variance.
-: Because the F-statistic p-value is 2.2720e-41 (< 0.05), the model is highly significant.
 
 #+BEGIN_SRC python :results file
 import numpy as np
