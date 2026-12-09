@@ -33,11 +33,9 @@ se_mse = np.array(se_mse)
 # 4. Find optimal k using Minimum MSE and the 1-Standard-Error (1-SE) Rule
 min_idx = np.argmin(mean_mse)
 best_k_min = k_values[min_idx]
-threshold_1se = mean_mse[min_idx] + se_mse[min_idx]
-best_k_1se = k_values[np.where(mean_mse <= threshold_1se)[0][0]]
 
 print(f"Optimal k (Minimum CV MSE): {best_k_min} (MSE = {mean_mse[min_idx]:.4f})")
-print(f"Optimal k (1-SE Rule):      {best_k_1se} (MSE =" f" {mean_mse[best_k_1se - 1]:.4f})")
+#print(f"Optimal k (1-SE Rule):      {best_k_1se} (MSE =" f" {mean_mse[best_k_1se - 1]:.4f})")
 
 plt.figure(figsize=(10, 6))
 plt.plot(k_values, mean_mse, "o--r", label="MSE")
@@ -46,10 +44,6 @@ plt.plot(k_values, mean_mse, "o--r", label="MSE")
 
 # Highlight Minimum MSE and 1-SE threshold
 plt.axvline(best_k_min, color="crimson", linestyle="--", label=f"Min MSE (k = {best_k_min})",)
-
-plt.axvline(best_k_1se, color="darkgreen", linestyle=":", linewidth=2, label=f"1-SE Rule (k = {best_k_1se})",)
-
-plt.axhline(threshold_1se, color="gray", linestyle="-.", alpha=0.7, label="1-SE Threshold",)
 
 plt.title("PCR Çapraz-Doğrulama: MSE vs Temel Bileşen Sayısı (k)")
 plt.xlabel("Temel Bileşen Sayısı (k)")

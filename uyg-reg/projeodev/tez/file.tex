@@ -258,58 +258,31 @@ Elde edilen katsayılar vektörü $\mathbf{\hat{\gamma}}$ önemli bir ara sonuç
 
 PCR modelinde tahmin edilen değerler ile orjinal tahmin ediciler ile tahmin edilen hedef değişkenler birbirine eşit olması gerektiğinden:
 
-\begin{align}
-  \label{eq_31}
-  \hat{\mathbf{y}}_{\textbf{PCR}} &= \mathbf{Z}_k \hat{\gamma} \\[1.5em]
-  \label{eq_32}
-  \hat{\mathbf{y}}_{\textbf{PCR}} &= \mathbf{X} \hat{\beta}_{\textbf{PCR}} \\[1.5em]
-  \label{eq_33}
-  \mathbf{X} \hat{\beta}_{\textbf{PCR}} &= \mathbf{Z}_k \hat{\gamma}
-\end{align}
-
-Daha önceden hesapladığımız skor matriksi olan $\mathbf{Z}_k$, standartlaştırılmış $\mathbf{X}_s$ matriksin ilk $k$ adet temel bileşen yön vektör uzayına iz düşümü $\mathbf{Z}_k=\mathbf{X}_s\mathbf{V}_k$ olduğunu ifade etmiştik. Ayrıca standartlaştırılmış $\mathbf{X}_s$ matriksin ham tahmin ediciler matriksi olan $\mathbf{X}$'in merkezileştirilmiş ve ölçeklendirilmiş versiyonu olduğunu ifade ettik:
-
-\begin{align} \label{eq_34}
-  \mathbf{X}_s &= \mathbf{X}_c \mathbf{D}^{-1} \\[1.5em]
-  \label{eq_35}
-               &= (\mathbf{X} - \mathbf{1}_n \boldsymbol{\bar{\textbf{x}}}^\top) \mathbf{D}^{-1} \\[1.5em]
-  \label{eq_36}
-               &= \mathbf{X} \mathbf{D}^{-1} - \mathbf{1}_n \boldsymbol{\bar{\textbf{x}}}^\top\mathbf{D}^{-1}
-\end{align}
-
-Hedef değişkeni ve tasarım matriksini merkezileştirme yaptığımızdan dolayı ve $\mathbf{\hat{\beta}}_{\textbf{PCR}}$ katsayılarını daha kolay hesaplanması açısından $\mathbf{X}_s \approx \mathbf{X}\mathbf{D}^{-1}$ yakınsaması yapabiliriz. Denklem \cref{eq_36}'teki ikinci terimi sıfır kabul edebiliriz. Çünkü hem hedef hem veriyi merkezileştirdiğimiz için kesim noktası olmadan sadece eğim katsayılarını bulmamız yeterli:
-
-\begin{equation}
-  \label{eq_37}
-  \mathbf{X} \hat{\beta}_{\textbf{PCR}} = \mathbf{X}_s\mathbf{V}_k\hat{\gamma}
+\begin{equation} \label{eq_31}
+\mathbf{\hat{y}}_c = \mathbf{X}_c \hat{\beta}_{PCR} = Z_k \hat{\gamma} = \mathbf{X}_s \mathbf{V}_k \hat{\gamma} = \mathbf{X}_c D^{-1} \mathbf{V}_k \hat{\gamma}
 \end{equation}
 
-\begin{equation}
-  \label{eq_38}
-  \mathbf{X} \hat{\beta}_{\textbf{PCR}} \approx \mathbf{X}\mathbf{D}^{-1}\mathbf{V}_k\hat{\gamma}
+\begin{equation} \label{eq_32}
+  \mathbf{X}_c \hat{\beta}_{PCR} = \mathbf{X}_c D^{-1} \mathbf{V}_k \hat{\gamma}
 \end{equation}
 
-\begin{equation}
-  \label{eq_39}
-  \hat{\beta}_{\textbf{PCR}} = \mathbf{D}^{-1}\mathbf{V}_k\hat{\gamma}
+\begin{equation} \label{eq_33}
+  \hat{\beta}_{PCR} = D^{-1} \mathbf{V}_k \hat{\gamma}
 \end{equation}
 
 En baştan kesim noktası olmadan yaptığımız katsayılar tahmini için şimdi cebirsel olarak kesim noktası eklenir. Kesim noktası $\hat{\beta}_0$ basitçe hedef değişkenin ortalaması olan $\bar{\mathbf{y}}$. Son tüm tahmin edicilerin dahil edildiği PCR tahmin modeli şu şekildedir:
 
 \begin{equation}
-  \label{eq_40}
+  \label{eq_35}
   \mathbf{\hat{y}} = \hat{\beta}_0 + (\mathbf{x_{\textbf{yeni}}} - \bar{\mathbf{x}})^\top\hat{\beta}_{\textbf{PCR}}
 \end{equation}
 
 \begin{equation}
-  \label{eq_41}
+  \label{eq_36}
   \mathbf{\hat{y}} = \bar{\mathbf{y}} + (\mathbf{x_{\textbf{yeni}}} - \bar{\mathbf{x}})^\top\mathbf{D}^{-1}\mathbf{V}_k\hat{\gamma}
 \end{equation}
 
 $\mathbf{x_{\textbf{yeni}}}$, yeni tahmin noktası olan $p \times 1$ boyutlu bir vektör ve $\bar{\mathbf{x}}$ ise her bir özniteliğe ait $p \times 1$ ortalamalar vektörünü ifade eder.
-
-% https://youtu.be/J337yXxTevs?si=RXu1awXV6ZZI8V2B
-% https://youtu.be/ZnCjNL-y27Y?si=D6zZmUz8LMxLlsNq
 
 \section{Bulgular}
 Present the main findings. Refer to tables and figures in the text.
@@ -331,7 +304,14 @@ Kümülatif Varyans & \%98.608 & \%99.482 & \%99.867 & \%99.991 \\
     \centering
     \includegraphics[width=0.7\linewidth]{scree_cum_plot.png}
     \caption{Scree-Plot Grafiği ve Kümülatif Varyans Grafiği.}
-    \label{fig:example}
+    \label{fig:scree}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{MSE_vs_k.png}
+    \caption{MSE vs k Grafiği (MSE = 6.5384 @ k = 33)}
+    \label{fig:mse_k}
 \end{figure}
 
 \section{Yöntemin Kısıtlı Yanları}
