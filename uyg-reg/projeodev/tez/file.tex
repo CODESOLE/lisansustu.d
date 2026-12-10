@@ -106,7 +106,7 @@ Singular Value Decomposition (SVD) güçlü ve nümerik olarak stabil sonuç ver
   \mathbf{X}_s = \mathbf{U\Sigma V^\top}
 \end{equation}
 
-Burada $\mathbf{U}$ $n \times n$'lik ortogonal matriks($\mathbf{U}^\top\mathbf{U}=\mathbf{U}\mathbf{U}^\top=\mathbf{I}$), $\mathbf{\Sigma}$ $n \times p$'lik dikdörtgen boyutunda diyagonal özdeğer matriksi ve $\mathbf{V^\top}$ $p \times p$'lik ortogonal özvektör matriksin transpozudur($\mathbf{V}^\top\mathbf{V}=\mathbf{V}\mathbf{V}^\top=\mathbf{I}$). $\mathbf{U}$ matriksinin sütunları $\mathbf{u_1}, \mathbf{u_2}, \cdots, \mathbf{u_n}$ $\mathbf{X}_s$'in sol tekil vektörleridir. Aynı şekilde $\mathbf{V}$'in sütunları $\mathbf{v_1}, \mathbf{v_2}, \cdots, \mathbf{v_n}$ $\mathbf{X}_s$'in sağ tekil vektörleridir. $\mathbf{V}$ matriksindeki her j'inci sütun vektörü j'inci temel bileşen vektörünü ifade etmektedir($\mathbf{v}_j=\text{PC}_j$). $\mathbf{\Sigma}$ ise $\mathbf{X}_s$'in rankı $r$ kadar olan($\text{r}=\text{rank}(\mathbf{X}_s)$) $\sigma_1, \sigma_2,\cdots, \sigma_r$($\sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r$) negative olmayan ve büyükten küçüğe sıralanmış diyagonal dikdörtgen tekil değerler matriksdir. SVD temel olarak herhangi bir matriksi üç temel basit dönüşüm şeklinde ifade edildiğini söyler. Önce rotasyon veya yansıma sonra ölçeklendirme veya kesme(shearing)  ve son olarak tekrar rotasyon veya yansıma. SVD, PCA'ın temel yöntemidir. SVD, bir matriksi, kare matriks olsun veya olmasın, varyasyon derecesine göre ayrıştırmaya yarar ve matriksi bu parçaların lineer kombinasyonu şeklinde ifade etmemizi sağlar.
+Burada $\mathbf{U}$ $n \times n$'lik ortogonal matriks($\mathbf{U}^\top\mathbf{U}=\mathbf{U}\mathbf{U}^\top=\mathbf{I}$), $\mathbf{\Sigma}$ $n \times p$'lik dikdörtgen boyutunda diyagonal tekil değer matriksi ve $\mathbf{V^\top}$ $p \times p$'lik ortogonal özvektör matriksin transpozudur($\mathbf{V}^\top\mathbf{V}=\mathbf{V}\mathbf{V}^\top=\mathbf{I}$). $\mathbf{U}$ matriksinin sütunları $\mathbf{u_1}, \mathbf{u_2}, \cdots, \mathbf{u_n}$ $\mathbf{X}_s$'in sol tekil vektörleridir. Aynı şekilde $\mathbf{V}$'in sütunları $\mathbf{v_1}, \mathbf{v_2}, \cdots, \mathbf{v_n}$ $\mathbf{X}_s$'in sağ tekil vektörleridir. $\mathbf{V}$ matriksindeki her j'inci sütun vektörü j'inci temel bileşen vektörünü ifade etmektedir($\mathbf{v}_j=\text{PC}_j$). $\mathbf{\Sigma}$ ise $\mathbf{X}_s$'in rankı $r$ kadar olan($\text{r}=\text{rank}(\mathbf{X}_s)$) $\sigma_1, \sigma_2,\cdots, \sigma_r$($\sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r$) negative olmayan ve büyükten küçüğe sıralanmış diyagonal dikdörtgen tekil değerler matriksdir. SVD temel olarak herhangi bir matriksi üç temel basit dönüşüm şeklinde ifade edildiğini söyler. Önce rotasyon veya yansıma sonra ölçeklendirme veya kesme(shearing)  ve son olarak tekrar rotasyon veya yansıma. SVD, PCA'ın temel yöntemidir. SVD, bir matriksi, kare matriks olsun veya olmasın, varyasyon derecesine göre ayrıştırmaya yarar ve matriksi bu parçaların lineer kombinasyonu şeklinde ifade etmemizi sağlar.
 
 \begin{equation} \label{eq_9}
   \mathbf{X}_s = \sigma_1 \mathbf{u}_1 \mathbf{v}_1^\top
@@ -124,7 +124,7 @@ Temel bileşen eksenleri, merkezileştirilimiş tasarım matriksindeki veri nokt
 \begin{align}
   \label{eq_10}
   \mathbf{S} &= \frac{1}{n-1}\mathbf{X}_s^\top\mathbf{X}_s \\[1em] \label{eq_11}
-  \max_{\mathbf{w}_1 \in \mathbb{R}^p} \operatorname{Var}(\mathbf{X}_s\mathbf{w}_1) &= \frac{1}{n-1}\sum_{i=1}^{n} (\mathbf{w}_1^\top \mathbf{x}_i)^2 = \max_{\mathbf{w}_1 \in \mathbb{R}^p} \mathbf{w}_1^\top \mathbf{S} \mathbf{w}_1 = \lambda_1 \\[1em] \label{eq_12}
+  \arg\max_{\mathbf{w}_1 \in \mathbb{R}^p} \operatorname{Var}(\mathbf{X}_s\mathbf{w}_1) &= \frac{1}{n-1}\sum_{i=1}^{n} (\mathbf{w}_1^\top \mathbf{x}_i)^2 = \arg\max_{\mathbf{w}_1 \in \mathbb{R}^p} \mathbf{w}_1^\top \mathbf{S} \mathbf{w}_1 = \lambda_1 \\[1em] \label{eq_12}
   \text{s.t.} &\quad \Vert \mathbf{w}_1 \Vert_2 = 1, \quad \mathbf{w}_1^\top \mathbf{w}_1 = 1
 \end{align}
 
@@ -285,7 +285,19 @@ En baştan kesim noktası olmadan yaptığımız katsayılar tahmini için şimd
 $\mathbf{x_{\textbf{yeni}}}$, yeni tahmin noktası olan $p \times 1$ boyutlu bir vektör ve $\bar{\mathbf{x}}$ ise her bir özniteliğe ait $p \times 1$ ortalamalar vektörünü ifade eder.
 
 \section{Bulgular}
-Present the main findings. Refer to tables and figures in the text.
+Bu çalışmada kullanılan spektral veriler, Tecator firmasına ait Infratec Food and Feed Analyzer cihazı ile 850–1050 nm dalga boyu aralığında kaydedilmiştir (Borggaard \& Thodberg, 1992). Veri seti \cite{dataset} 215 adet ince doğranmış etin tecator ölçüm verilerine sahiptir. Öznitelik olarak 100 adet yakın kızıl spektroskopisi NIR (Near-Infrared Spectroscopy) kanallarından (850nm, 852nm, ... 1048nm, 1050nm) oluşmaktadır. Amaç etin bu dalga boylarını ne kadar soğurup ne kadar geçirdiğine bakarak içindeki yağ miktarını tahmin etmektir. Soğurulma ölçütü olarak `Absorbance` birimsiz ölçütü kullanır. $\mathbf{A}$ ile gösterilir. $T$ Transmittance (İletim) miktarıdır. $T$, 0 ile 1 arasındadır. $\textbf{I}_0$, ışının örnek ete çarpmadan önceki yoğunluğu, $\textbf{I}$ ise ışının örnek et içerisinden geçip sensöre yakalanan ışının yoğunluğunu ifade etmektedir.
+
+\begin{equation}
+  \label{eq_37}
+  \textbf{T} = (\frac{\textbf{I}}{\textbf{I}_0})
+\end{equation}
+
+\begin{equation}
+  \label{eq_38}
+  \textbf{A} = -\log_{10}(\mathbf{T}) = -\log_{10}(\frac{\textbf{I}}{\textbf{I}_0})
+\end{equation}
+
+$\mathbf{A}$ değeri genellikle 2 ile 5 arasındadır ve 2.5 ile 4.5 arasında yoğunlaşmıştır.
 
 \begin{table}[htbp]
 \centering
