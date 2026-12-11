@@ -326,6 +326,30 @@ Kümülatif Varyans & \%98.608 & \%99.482 & \%99.867 & \%99.991 \\
     \label{fig:mse_k}
 \end{figure}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{mse_vs_components_.png}
+    \caption{Yöntemlerin MSE - k Grafiği}
+    \label{fig:mse_k_methods}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Yöntemlerin karşılaştırılması}
+\label{tab:method_comparison}
+\begin{tabular}{lccc}
+\toprule
+Yöntem & En iyi $k$ & CV MSE & Test MSE \\
+\midrule
+PCR              & 36 & 4.99  & 9.00  \\
+PCR + Ridge      & 58 & 9.34  & 14.59 \\
+PCR + Lasso      & 6  & 14.73 & 18.88 \\
+PCR + ElasticNet & 6  & 15.20 & 18.93 \\
+PLSR             & 18 & 6.26  & 9.61  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Yöntemin Kısıtlı Yanları}
 Interpret the findings, discuss their implications, and note limitations.
 

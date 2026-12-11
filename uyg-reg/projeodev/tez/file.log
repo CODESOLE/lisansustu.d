@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.6.13)  11 DEC 2026 01:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.6.13)  11 DEC 2026 23:47
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -576,13 +576,18 @@ File: MSE_vs_k.png Graphic file (type png)
 <use MSE_vs_k.png>
 Package pdftex.def Info: MSE_vs_k.png  used on input line 324.
 (pdftex.def)             Requested size: 328.82707pt x 189.07997pt.
+<mse_vs_components_.png, id=123, 1040.688pt x 598.3956pt>
+File: mse_vs_components_.png Graphic file (type png)
+<use mse_vs_components_.png>
+Package pdftex.def Info: mse_vs_components_.png  used on input line 331.
+(pdftex.def)             Requested size: 328.82707pt x 189.07997pt.
 
 
 [9]
 
 [10 <./scree_cum_plot.png> <./MSE_vs_k.png>]
 
-[11] (./file.aux)
+[11 <./mse_vs_components_.png>] (./file.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -591,10 +596,10 @@ Package rerunfilecheck Info: File `file.out' has not changed.
 (rerunfilecheck)             Checksum: D0B6210D61D14A8830457E90F2D1CA30;554.
  ) 
 Here is how much of TeX's memory you used:
- 14184 strings out of 473197
- 229235 string characters out of 5718605
+ 14197 strings out of 473197
+ 229546 string characters out of 5718605
  682488 words of memory out of 5000000
- 37208 multiletter control sequences out of 15000+600000
+ 37219 multiletter control sequences out of 15000+600000
  573471 words of font info for 89 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  79i,15n,93p,1528b,464s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -614,10 +619,10 @@ share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive
 /texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/share/texlive/texmf
 -dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on file.pdf (11 pages, 701184 bytes).
+Output written on file.pdf (11 pages, 790382 bytes).
 PDF statistics:
- 237 PDF objects out of 1000 (max. 8388607)
- 182 compressed objects within 2 object streams
- 63 named destinations out of 1000 (max. 500000)
- 61 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 241 PDF objects out of 1000 (max. 8388607)
+ 184 compressed objects within 2 object streams
+ 65 named destinations out of 1000 (max. 500000)
+ 66 words of extra memory for PDF output out of 10000 (max. 10000000)
 
