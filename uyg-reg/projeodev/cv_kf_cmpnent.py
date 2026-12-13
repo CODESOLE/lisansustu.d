@@ -10,8 +10,8 @@ from sklearn.model_selection import KFold, cross_val_score
 from sklearn.metrics import mean_squared_error
 
 df = pd.read_csv('tez/datasets/tecator/tecator.csv')
-X = df[[f"absorbance_{i}" for i in range(1, 101)]]
-y = df["fat"].astype(float)
+X = df[[f"absorbance_{i}" for i in range(1, 101)]].astype(float).to_numpy()
+y = df["fat"].astype(float).to_numpy()
 
 max_components = 95
 k_values = np.arange(1, max_components + 1)

@@ -100,7 +100,7 @@ Merkezileştirilmiş ve standartlaştırılmış $\mathbf{X}_s$ tasarım matriks
   \mathbf{y_c} = \mathbf{y} - \bar{\mathbf{y}}\mathbf{1}_n
 \end{equation}
 
-Singular Value Decomposition (SVD) güçlü ve nümerik olarak stabil sonuç veren bir matrikleri ayrıştırma yöntemidir. Veri matriksi standardize edilmiş $n \times p$'lik $\mathbf{X}_s$ SVD ayrışımı şu şekilde tanımlanır:
+Singular Value Decomposition (SVD) güçlü ve nümerik olarak stabil sonuç veren bir matriks ayrıştırma yöntemidir. Veri matriksi standardize edilmiş $n \times p$'lik $\mathbf{X}_s$ SVD ayrışımı şu şekilde tanımlanır:
 
 \begin{equation} \label{eq_8}
   \mathbf{X}_s = \mathbf{U\Sigma V^\top}
@@ -285,7 +285,11 @@ En baştan kesim noktası olmadan yaptığımız katsayılar tahmini için şimd
 $\mathbf{x_{\textbf{yeni}}}$, yeni tahmin noktası olan $p \times 1$ boyutlu bir vektör ve $\bar{\mathbf{x}}$ ise her bir özniteliğe ait $p \times 1$ ortalamalar vektörünü ifade eder.
 
 \section{Bulgular}
-Bu çalışmada kullanılan spektral veriler, Tecator firmasına ait Infratec Food and Feed Analyzer cihazı ile 850–1050 nm dalga boyu aralığında kaydedilmiştir (Borggaard \& Thodberg, 1992). Veri seti \cite{dataset} 215 adet ince doğranmış etin tecator ölçüm verilerine sahiptir. Öznitelik olarak 100 adet yakın kızıl spektroskopisi NIR (Near-Infrared Spectroscopy) kanallarından (850nm, 852nm, ... 1048nm, 1050nm) oluşmaktadır. Amaç etin bu dalga boylarını ne kadar soğurup ne kadar geçirdiğine bakarak içindeki yağ miktarını tahmin etmektir. Soğurulma ölçütü olarak `Absorbance` birimsiz ölçütü kullanır. $\mathbf{A}$ ile gösterilir. $T$ Transmittance (İletim) miktarıdır. $T$, 0 ile 1 arasındadır. $\textbf{I}_0$, ışının örnek ete çarpmadan önceki yoğunluğu, $\textbf{I}$ ise ışının örnek et içerisinden geçip sensöre yakalanan ışının yoğunluğunu ifade etmektedir.
+Bu çalışmada kullanılan spektral veriler, Tecator firmasına ait Infratec Food and Feed Analyzer cihazı ile 850–1050 nm dalga boyu aralığında kaydedilmiştir (Borggaard \& Thodberg, 1992). Veri setindeki ilk 100 değişken, 850 nanometre (nm) ile 1050 nm arasındaki yakın kızılötesi (NIR) ışık absorbsiyonunu 2 nm aralıklarla ölçer. Bir maddenin 850 nm'deki ışık emilimi ile 852 nm'deki ışık emilimi fiziksel olarak neredeyse aynıdır. Ardışık ve birbirine yakın dalga boyları aynı kimyasal bağların titreşimlerine tepki verir. Bu nedenle değişkenler arasındaki korelasyon katsayıları genellikle 0.99'un üzerindedir. Spektroskopik veriler doğası gereği pürüzsüz (smooth) bir eğri oluşturur. Eğri üzerindeki herhangi bir noktanın değeri, hemen yanındaki komşu noktaların değerlerinden doğrusal olarak tahmin edilebilir.
+
+\vspace{1.5em}
+
+Veri seti \cite{dataset} 215 adet ince doğranmış etin tecator ölçüm verilerine sahiptir. Öznitelik olarak 100 adet yakın kızıl spektroskopisi NIR (Near-Infrared Spectroscopy) kanallarından (850nm, 852nm, ... 1048nm, 1050nm) oluşmaktadır. Amaç etin bu dalga boylarını ne kadar soğurup ne kadar geçirdiğine bakarak içindeki yağ miktarını tahmin etmektir. Soğurulma ölçütü olarak `Absorbance` birimsiz ölçütü kullanır. $\mathbf{A}$ ile gösterilir. $T$ Transmittance (İletim) miktarıdır. $T$, 0 ile 1 arasındadır. $\textbf{I}_0$, ışının örnek ete çarpmadan önceki yoğunluğu, $\textbf{I}$ ise ışının örnek et içerisinden geçip sensöre yakalanan ışının yoğunluğunu ifade etmektedir.
 
 \begin{equation}
   \label{eq_37}
@@ -297,7 +301,32 @@ Bu çalışmada kullanılan spektral veriler, Tecator firmasına ait Infratec Fo
   \textbf{A} = -\log_{10}(\mathbf{T}) = -\log_{10}(\frac{\textbf{I}}{\textbf{I}_0})
 \end{equation}
 
-$\mathbf{A}$ değeri genellikle 2 ile 5 arasındadır ve 2.5 ile 4.5 arasında yoğunlaşmıştır.
+\begin{table}[htbp]
+    \centering
+    \caption{Transmittance(İletim) and Absorbance(Soğurulma) İlişkisi}
+    \label{tab:abs_trans}
+    \begin{tabular}{@{}cccl@{}}
+        \toprule
+        \textbf{İletim Yüzdesi ($\%T$)} & \textbf{Ondalık İletim ($T$)} & \textbf{Soğurulma ($A$)} & \textbf{Anlamı} \\
+        \midrule
+        \%100 & 1.0   & 0.0   & Tüm ışınlar etin içinden geçer. \\
+        \%50  & 0.5   & 0.301 & Işınların yarısı etin içinden geçer. \\
+        \%10  & 0.1   & 1.0   & \%10 geçer; \%90 soğurulur. \\
+        \%1   & 0.01  & 2.0   & \%1 geçer; \%99 soğurulur. \\
+        \%0.1 & 0.001 & 3.0   & \%0.1 geçer; \%99.9 soğurulur. \\
+        \%0   & 0.0   & $\infty$ & Hiç ışın geçmez; hepsi soğurulur. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+$\mathbf{A}$ değeri genellikle 2 ile 4.5 arasındadır. Veri çoğunlukla 2.5 ile 3.5 arasında yoğunlaşmıştır.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{absorbance_histogram.png}
+    \caption{Soğurulma - Frekans Histogram Grafiği.}
+    \label{fig:absorbance_hist}
+\end{figure}
 
 \begin{table}[htbp]
 \centering
@@ -305,7 +334,7 @@ $\mathbf{A}$ değeri genellikle 2 ile 5 arasındadır ve 2.5 ile 4.5 arasında y
 \label{tab:pca_cumvar}
 \begin{tabular}{lcccccc}
 \toprule
-& PC1 & PC2 & PC3 & PC4 \\
+& PC1 & PC1+PC2 & PC1+PC2+PC3 & PC1+PC2+PC3+PC4 \\
 \midrule
 Kümülatif Varyans & \%98.608 & \%99.482 & \%99.867 & \%99.991 \\
 \bottomrule
@@ -329,13 +358,13 @@ Kümülatif Varyans & \%98.608 & \%99.482 & \%99.867 & \%99.991 \\
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\linewidth]{mse_vs_components_.png}
-    \caption{Yöntemlerin MSE - k Grafiği}
+    \caption{Yöntemlerin MSE - k Grafiği - StandardScaler()}
     \label{fig:mse_k_methods}
 \end{figure}
 
 \begin{table}[htbp]
 \centering
-\caption{Yöntemlerin karşılaştırılması}
+\caption{Yöntemlerin karşılaştırılması - StandardScaler()}
 \label{tab:method_comparison}
 \begin{tabular}{lccc}
 \toprule
@@ -349,13 +378,48 @@ PLSR             & 18 & 6.26  & 9.61  \\
 \bottomrule
 \end{tabular}
 \end{table}
+% ------------------------------------------------------------------
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{mse_vs_components2.png}
+    \caption{Yöntemlerin MSE - k Grafiği (Standartlaştırma Yok)}
+    \label{fig:mse_k_methods2}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Yöntemlerin karşılaştırılması (Standartlaştırma Yok)}
+\label{tab:method_comparison2}
+\begin{tabular}{lccc}
+\toprule
+Yöntem & En iyi $k$ & CV MSE & Test MSE \\
+\midrule
+OLS              & -- & 26.91 & 4.35  \\
+PCR              & 34 & 5.39  & 7.24  \\
+PCR + Ridge      & 57 & 9.85  & 17.05 \\
+PCR + Lasso      & 6  & 15.44 & 18.74 \\
+PCR + ElasticNet & 6  & 16.35 & 19.17 \\
+PLSR             & 18 & 6.42  & 9.02  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{e_vs_y_hat.png}
+    \caption{Hata Kalıntı Grafiği}
+    \label{fig:hata_kalinti}
+\end{figure}
 
 \section{Yöntemin Kısıtlı Yanları}
-Interpret the findings, discuss their implications, and note limitations.
+Temel Bileşenler Regresyonu yönteminin en belirgin kısıtlı yanı, bağımlı değişkeni $\mathbf{y}$ dikkate almadan boyut indirgemesi yapmasıdır. Bu durum, yüksek varyansa sahip ancak hedef değişkenle ilişkisiz bileşenlerin modele dahil edilmesine, düşük varyanslı ama tahmin gücü yüksek bileşenlerin ise dışlanmasına yol açabilir. PCA (Temel Bileşenler Analizi) tamamen gözetimsiz (unsupervised) bir yöntemdir. Yalnızca bağımsız değişkenler $\mathbf{X}$ arasındaki varyansı maksimize etmeye odaklanır. Bağımlı değişken $\mathbf{y}$ ile en güçlü ilişkiye sahip olan bilgi, bazen varyansı düşük olan son bileşenlerde gizli olabilir ve bu bileşenler elendiğinde modelin tahmin performansı düşer. Ayrıca PCR, hem değişkenler arasındaki ilişkilerin hem de temel bileşenler ile hedef değişken arasındaki ilişkinin doğrusal olduğunu varsayar. Veri setindeki doğrusal olmayan (non-linear) karmaşık örüntüleri yakalamakta yetersiz kalır.
 
 \section{Sonuç ve Öneriler}
-Summarize the paper's main contribution and suggest directions for future
-work.
+PCR, öznitelikler arasında çoklu doğrusal bağlantı olan veri setlerinde iyi sonuçlar çıkaran bir yöntemdir. Fakat daha az öznitelik ile daha anlamlı modeller isteniyorsa, bu yöntemden daha sağlam olan PLSR (Kısmi En Küçük Kareler Regresyonu) yöntemi tercih edilmelidir. PCR, PLSR kadar hedef değişkeni açıklayıcı sonuçlar verir fakat daha fazla anlamsız öznitelik ile verir.
+
+\vspace{1.5em}
+
+Diger dikkat edilmesi gereken nokta ise PCA varyans temelli çalıştığı için değişkenlerin ölçü birimlerinden doğrudan etkilenir. Sayısal değeri büyük olan değişkenler bileşenleri domine eder. Eğer öznitelikler arasında ölçüt farklılığı var ise önce standartlaştırma işleminden geçmesi gerekir.
 
 \begin{thebibliography}{9}
 
