@@ -9,7 +9,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import KFold, cross_val_score
 from sklearn.metrics import mean_squared_error
 
-df = pd.read_csv('tez/datasets/tecator/tecator.csv')
+df = pd.read_csv('rapor/datasets/tecator/tecator.csv')
 X = df[[f"absorbance_{i}" for i in range(1, 101)]].astype(float).to_numpy()
 y = df["fat"].astype(float).to_numpy()
 
@@ -18,35 +18,24 @@ k_values = np.arange(1, max_components + 1)
 kf = KFold(n_splits=10, shuffle=True, random_state=42)
 
 mean_mse = []
-se_mse = []
-
-# 3. Evaluate PCR for each number of components k
 for k in k_values:
   pcr_pipeline = make_pipeline(PCA(n_components=k), LinearRegression())
   scores = -cross_val_score(pcr_pipeline, X, y, cv=kf, scoring="neg_mean_squared_error")
   mean_mse.append(np.mean(scores))
-  se_mse.append(np.std(scores, ddof=1) / np.sqrt(len(scores)))
 
 mean_mse = np.array(mean_mse)
-se_mse = np.array(se_mse)
-
-# 4. Find optimal k using Minimum MSE and the 1-Standard-Error (1-SE) Rule
 min_idx = np.argmin(mean_mse)
 best_k_min = k_values[min_idx]
 
 print(f"Optimal k (Minimum CV MSE): {best_k_min} (MSE = {mean_mse[min_idx]:.4f})")
-#print(f"Optimal k (1-SE Rule):      {best_k_1se} (MSE =" f" {mean_mse[best_k_1se - 1]:.4f})")
 
 plt.figure(figsize=(10, 6))
 plt.plot(k_values, mean_mse, "o--r", label="MSE")
 
-#plt.errorbar(k_values, mean_mse, yerr=se_mse, fmt="-o", capsize=4, color="navy", ecolor="lightblue", label="10-Fold CV MSE ± 1 SE",)
-
-# Highlight Minimum MSE and 1-SE threshold
 plt.axvline(best_k_min, color="crimson", linestyle="--", label=f"Min MSE (k = {best_k_min})",)
 
-plt.title("PCR Çapraz-Doğrulama: MSE vs Temel Bileşen Sayısı (k)")
-plt.xlabel("Temel Bileşen Sayısı (k)")
+plt.title("PCR Capraz-Dogrulama: MSE vs (k)")
+plt.xlabel("Temel Bilesen Sayisi (k)")
 plt.ylabel("Mean Squared Error (MSE)")
 plt.xticks(np.arange(0, max_components + 1, 2))
 plt.grid(True, alpha=0.3)

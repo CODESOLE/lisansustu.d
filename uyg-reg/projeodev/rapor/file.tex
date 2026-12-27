@@ -9,6 +9,24 @@
 \usepackage[turkish]{babel}
 \usepackage[titles]{tocloft}
 \usepackage{cleveref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[table]{xcolor}
+
+\lstset{
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  inputencoding=utf8,
+  extendedchars=true,
+  language=Python,
+  basicstyle=\ttfamily\small,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  breaklines=true,
+  frame=single,
+  captionpos=t
+}
 
 \title{Yüksek Boyutlu Veri Setlerinde PCR (Principal Component Regression) Temel Bileşen Regresyonun Tahminsel Gücünün Değerlendirilmesi}
 \author{Caner SELÇUK}
@@ -319,12 +337,12 @@ Veri seti \cite{dataset} 215 adet ince doğranmış etin tecator ölçüm verile
     \end{tabular}
 \end{table}
 
-$\mathbf{A}$ değeri genellikle 2 ile 4.5 arasındadır. Veri çoğunlukla 2.5 ile 3.5 arasında yoğunlaşmıştır.
+$\mathbf{A}$ değeri genellikle 2 ile 4.5 arasındadır. Veri çoğunlukla 2 ile 3.5 arasında yoğunlaşmıştır.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\linewidth]{absorbance_histogram.png}
-    \caption{Soğurulma - Frekans Histogram Grafiği.}
+    \caption{İlk 9 Öznitelik Soğurulma - Frekans Histogram Grafiği.}
     \label{fig:absorbance_hist}
 \end{figure}
 
@@ -366,9 +384,10 @@ Kümülatif Varyans & \%98.608 & \%99.482 & \%99.867 & \%99.991 \\
 \centering
 \caption{Yöntemlerin karşılaştırılması - StandardScaler()}
 \label{tab:method_comparison}
+\rowcolors{2}{gray!30}{white}
 \begin{tabular}{lccc}
 \toprule
-Yöntem & En iyi $k$ & CV MSE & Test MSE \\
+\textbf{Yöntem} & \textbf{En iyi $k$} & \textbf{CV MSE} & \textbf{Test MSE} \\
 \midrule
 PCR              & 36 & 4.99  & 9.00  \\
 PCR + Ridge      & 58 & 9.34  & 14.59 \\
@@ -395,7 +414,7 @@ PLSR             & 18 & 6.26  & 9.61  \\
 Yöntem & En iyi $k$ & CV MSE & Test MSE \\
 \midrule
 OLS              & -- & 26.91 & 4.35  \\
-PCR              & 34 & 5.39  & 7.24  \\
+PCR              & 33 & 5.39  & 7.24  \\
 PCR + Ridge      & 57 & 9.85  & 17.05 \\
 PCR + Lasso      & 6  & 15.44 & 18.74 \\
 PCR + ElasticNet & 6  & 16.35 & 19.17 \\
@@ -411,6 +430,50 @@ PLSR             & 18 & 6.42  & 9.02  \\
     \label{fig:hata_kalinti}
 \end{figure}
 
+Hipotez testi için Nadeau \& Bengio düzeltilmiş t testi \cite{nadeau2003inference} kullanabiliriz. Standart eşleştirilmiş bağımsız t-testi kullanamayız çünkü 10 kat çapraz doğrulamada üst üste binen eğitim veri setleri bağımsızlık şartını ihlal eder ve yüksek false-postive hata oranlarına sebeb olur. ($H_0: \mu_d \geq 0$ ve $H_1: \mu_d < 0$).
+
+\begin{equation}
+  d_j = MSE_{PCR,j} - MSE_{OLS,j}
+\end{equation}
+
+\begin{equation}
+  \bar{d} = \frac{1}{K}\sum_{j=1}^{K} d_j
+\end{equation}
+
+\begin{equation}
+  s^2 = \frac{1}{K-1}\sum_{j=1}^{K}(d_j - \bar{d})^2
+\end{equation}
+
+\begin{equation}
+t_{\text{NB}} = \frac{\bar{d}}{\sqrt{\left(\frac{1}{K} + \frac{n_{\text{test}}}{n_{\text{train}}}\right) s^2}}
+\end{equation}
+
+\newpage
+
+Python kodu \ref{lst_hipotez} ile hipotez testi yaptığımızda:
+
+\begin{table}[htbp]
+\centering
+\caption{PCR ve OLS modellerinin çapraz doğrulama performansı ve düzeltilmiş hipotez testi sonuçları}
+\label{tab_pcr_ols_mse}
+\begin{tabular}{lc}
+\toprule
+\textbf{Metrik} & \textbf{Değer} \\
+\midrule
+PCR ortalama 10-kat MSE (SD) & $6.5384\; (2.8828)$ \\
+OLS ortalama 10-kat MSE (SD) & $16.6125\; (20.3949)$ \\
+Ortalama MSE farkı, $\bar{d}$ (PCR $-$ OLS) & $-10.0741$ \\
+\hline
+Nadeau--Bengio düzeltilmiş $t$-istatistiği & $-1.1806$ \\
+Serbestlik derecesi ($df$) & $9$ \\
+Tek yönlü $p$-değeri $H_0:\mu_d\geq 0$ & $0.1340$ \\
+Çift yönlü $p$-değeri $H_0:\mu_d=0$ & $0.2680$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Her iki hipotez testinde de (Tek-Yön \& Çift-Yön) $\alpha = \%5$ anlamlılık düzeyinde anlamlı çıkmadı. $H_0$ reddedilemedi. PCR, OLS'den daha az MSE sahip olmasına rağmen istatistiksel olarak anlamlı değil.
+
 \section{Yöntemin Kısıtlı Yanları}
 Temel Bileşenler Regresyonu yönteminin en belirgin kısıtlı yanı, bağımlı değişkeni $\mathbf{y}$ dikkate almadan boyut indirgemesi yapmasıdır. Bu durum, yüksek varyansa sahip ancak hedef değişkenle ilişkisiz bileşenlerin modele dahil edilmesine, düşük varyanslı ama tahmin gücü yüksek bileşenlerin ise dışlanmasına yol açabilir. PCA (Temel Bileşenler Analizi) tamamen gözetimsiz (unsupervised) bir yöntemdir. Yalnızca bağımsız değişkenler $\mathbf{X}$ arasındaki varyansı maksimize etmeye odaklanır. Bağımlı değişken $\mathbf{y}$ ile en güçlü ilişkiye sahip olan bilgi, bazen varyansı düşük olan son bileşenlerde gizli olabilir ve bu bileşenler elendiğinde modelin tahmin performansı düşer. Ayrıca PCR, hem değişkenler arasındaki ilişkilerin hem de temel bileşenler ile hedef değişken arasındaki ilişkinin doğrusal olduğunu varsayar. Veri setindeki doğrusal olmayan (non-linear) karmaşık örüntüleri yakalamakta yetersiz kalır.
 
@@ -423,17 +486,38 @@ Diger dikkat edilmesi gereken nokta ise PCA varyans temelli çalıştığı içi
 
 \begin{thebibliography}{9}
 
-    \bibitem{dataset}
-    J. Vanschoren, J. N. van Rijn, B. Bischl, and L. Torgo (2014).
-    \textit{tecator (Data ID: 505, Version 1)}.
-    OpenML [Dataset]. Available: openml.org.
+\bibitem{dataset}
+  J. Vanschoren, J. N. van Rijn, B. Bischl, and L. Torgo (2014).
+  \textit{tecator (Data ID: 505, Version 1)}.
+  OpenML [Dataset]. Available: openml.org.
 
-    \bibitem{jolliffe}
-    Jolliffe, I. T. (2002).
-    \textit{Principal Component Analysis (2nd ed.)}.
-    Springer-Verlag.
+\bibitem{jolliffe}
+  Jolliffe, I. T. (2002).
+  \textit{Principal Component Analysis (2nd ed.)}.
+  Springer-Verlag.
+
+\bibitem{nadeau2003inference}
+  C.~Nadeau and Y.~Bengio, ``Inference for the generalization error,'' \emph{Machine Learning}, vol.~52, no.~3, pp.~239--281, 2003.
 
 \end{thebibliography}
+
+\appendix
+\section{Python Kodu}
+\lstinputlisting[
+  caption={Nadeau \& Bengio Düzeltilmiş Tekrardan Örneklenmiş t-testi},
+  label={lst_hipotez}
+]{../Nadeau_and_Bengio_corrected_hypothesis_test.py}
+
+\lstinputlisting[
+  caption={PCR Çapraz-Doğrulama: MSE vs k},
+  label={lst_cv}
+]{../cv_kf_cmpnent.py}
+
+\lstinputlisting[
+  caption={Hata Kalıntı Kodu},
+  label={lst_residuals}
+]{./residual_plot.py}
+
 
 \end{document}
 

@@ -1,7 +1,7 @@
 import numpy as np
 
 N, p = 1_000_000, 0.5
-played_round = np.arange(N)
+played_round = np.empty(N)
 for sim in range(N):
     nloss, nround = 0, 0
     while nloss < 2:

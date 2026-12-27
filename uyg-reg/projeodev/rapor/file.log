@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.6.13)  13 DEC 2026 03:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.6.13)  15 DEC 2026 20:36
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -400,27 +400,94 @@ LaTeX Info: Redefining \cpagerefrange on input line 2370.
 LaTeX Info: Redefining \Cpagerefrange on input line 2370.
 LaTeX Info: Redefining \labelcref on input line 2370.
 LaTeX Info: Redefining \labelcpageref on input line 2370.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count306
+\lst@gtempboxa=\box55
+\lst@token=\toks24
+\lst@length=\count307
+\lst@currlwidth=\dimen179
+\lst@column=\count308
+\lst@pos=\count309
+\lst@lostspace=\dimen180
+\lst@width=\dimen181
+\lst@newlines=\count310
+\lst@lineno=\count311
+\lst@maxwidth=\dimen182
+
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2024/09/23 1.10c (Carsten Heinz)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2024/09/23 1.10c (Carsten Heinz)
+\c@lstnumber=\count312
+\lst@skipnumbers=\count313
+\lst@framebox=\box56
+)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2024/09/23 1.10c listings configuration
+))
+Package: listings 2024/09/23 1.10c (Carsten Heinz)
+
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/colortbl/colortbl.sty
+Package: colortbl 2024/07/06 v1.0i Color table columns (DPC)
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+Package: array 2024/10/17 v2.6g Tabular extension package (FMi)
+\col@sep=\dimen183
+\ar@mcellbox=\box57
+\extrarowheight=\dimen184
+\NC@list=\toks25
+\extratabsurround=\skip86
+\backup@length=\skip87
+\ar@cellbox=\box58
+)
+\everycr=\toks26
+\minrowclearance=\skip88
+\rownum=\count314
+)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2024/09/23 1.10c listings language file
 ) (./file.aux)
 \openout1 = `file.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -458,17 +525,17 @@ LaTeX Font Info:    ... okay on input line 19.
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count306
-\scratchdimen=\dimen179
-\scratchbox=\box55
-\nofMPsegments=\count307
-\nofMParguments=\count308
-\everyMPshowfont=\toks24
-\MPscratchCnt=\count309
-\MPscratchDim=\dimen180
-\MPnumerator=\count310
-\makeMPintoPDFobject=\count311
-\everyMPtoPDFconversion=\toks25
+\scratchcounter=\count315
+\scratchdimen=\dimen185
+\scratchbox=\box59
+\nofMPsegments=\count316
+\nofMParguments=\count317
+\everyMPshowfont=\toks27
+\MPscratchCnt=\count318
+\MPscratchDim=\dimen186
+\MPnumerator=\count319
+\makeMPintoPDFobject=\count320
+\everyMPtoPDFconversion=\toks28
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -478,19 +545,20 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring OFF on input line 19.
+Package hyperref Info: Link coloring OFF on input line 37.
 
 (./file.out) (./file.out)
 \@outlinefile=\write3
 \openout3 = `file.out'.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 23.
+\c@lstlisting=\count321
+LaTeX Font Info:    Trying to load font information for U+msa on input line 41.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 23.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 41.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -500,25 +568,19 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 \openout4 = `file.toc'.
 
 
-Overfull \hbox (3.24677pt too wide) in paragraph at lines 26--27
-\OT1/cmr/m/n/10.95 Ridge/Lasso Reg-res-yon-lar^^P ile per-for-mans kar^^Xs^^Pla
-^^Xst^^Pr^^Plmas^^P yap^^Plm^^P^^Xst^^Pr. Son ola-rak y^^?onte-
- []
-
-
 
 [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
 
 [2]
-<pca_centering.jpeg, id=50, 323.7696pt x 182.1204pt>
+<pca_centering.jpeg, id=55, 323.7696pt x 182.1204pt>
 File: pca_centering.jpeg Graphic file (type jpg)
 <use pca_centering.jpeg>
-Package pdftex.def Info: pca_centering.jpeg  used on input line 62.
+Package pdftex.def Info: pca_centering.jpeg  used on input line 80.
 (pdftex.def)             Requested size: 328.82707pt x 184.9739pt.
 
-Overfull \hbox (7.08162pt too wide) in paragraph at lines 67--68
+Overfull \hbox (7.08162pt too wide) in paragraph at lines 85--86
 []$\OT1/cmr/bx/n/12 1[]$ $\OML/cmm/m/it/12 n \OMS/cmsy/m/n/12 ^^B \OT1/cmr/m/n/
 12 1$'lik bir-ler-den olu^^Xsan vekt^^?or^^?u tem-sil et-sin. $\OML/cmm/b/it/12
  X[]$ \OT1/cmr/m/n/12 her s^^?utu-nun or-ta-la-mas^^Pndan ^^Xc^^Pkar^^Plm^^P^^X
@@ -530,14 +592,14 @@ s,
 [3 <./pca_centering.jpeg>]
 
 [4]
-Overfull \hbox (47.10042pt too wide) in paragraph at lines 131--132
+Overfull \hbox (47.10042pt too wide) in paragraph at lines 149--150
 \OT1/cmr/m/n/12 sapl^^Pyoruz. Bu ek-sen-ler b^^?uy^^?ukten k^^?u^^Xc^^?u^^Uge d
 o^^Ugru var-yas-yonu mak-si-mize edi-cek ^^Xsekilde hesaplan^^Pr($[][] \OMS/cms
 y/m/n/12 ^^U
  []
 
 
-Overfull \hbox (15.51923pt too wide) in paragraph at lines 135--136
+Overfull \hbox (15.51923pt too wide) in paragraph at lines 153--154
 []\OT1/cmr/m/n/12 Standartla^^Xst^^Pr^^Plm^^P^^Xs $\OT1/cmr/bx/n/12 X[]$ \OT1/c
 mr/m/n/12 mat-rik-si-nin te-mel ek-sen-ler bo-yunca top-lam var-yans^^P, te-kil
  de^^Ugerlerinin
@@ -546,7 +608,7 @@ mr/m/n/12 mat-rik-si-nin te-mel ek-sen-ler bo-yunca top-lam var-yans^^P, te-kil
 
 
 [5]
-Overfull \hbox (32.35088pt too wide) in paragraph at lines 171--172
+Overfull \hbox (32.35088pt too wide) in paragraph at lines 189--190
 []\OT1/cmr/m/n/12 Temel bile^^Xsen ek-sen-leri, ^^?ornek-lem ko-var-yans matrik
 sine($\OT1/cmr/bx/n/12 S$\OT1/cmr/m/n/12 ) (veya bu du-rumda stan-dartla^^Xst^^
 Pr^^Plm^^P^^Xs
@@ -555,58 +617,58 @@ Pr^^Plm^^P^^Xs
 
 
 [6]
-</home/cx/Pictures/20261128_134443_grim.png, id=98, 1319.93124pt x 640.3925pt>
+</home/cx/Pictures/20261128_134443_grim.png, id=103, 1319.93124pt x 640.3925pt>
+
 File: /home/cx/Pictures/20261128_134443_grim.png Graphic file (type png)
 <use /home/cx/Pictures/20261128_134443_grim.png>
 Package pdftex.def Info: /home/cx/Pictures/20261128_134443_grim.png  used on in
-put line 198.
+put line 216.
 (pdftex.def)             Requested size: 294.93752pt x 143.09515pt.
 
 
 [7 </home/cx/Pictures/20261128_134443_grim.png (PNG copy)>]
 
 [8]
-Overfull \hbox (52.91512pt too wide) in paragraph at lines 308--320
+Overfull \hbox (52.91505pt too wide) in paragraph at lines 326--338
  [][] 
  []
 
-
-Overfull \hbox (2.21326pt too wide) in paragraph at lines 322--323
-[]$\OT1/cmr/bx/n/12 A$ \OT1/cmr/m/n/12 de^^Ugeri ge-nel-likle 2 ile 4.5 aras^^P
-ndad^^Pr. Veri ^^Xco^^Ugunlukla 2.5 ile 3.5 aras^^Pnda yo^^Ugunla^^Xsm^^P^^Xst^
-^Pr. 
- []
-
-<absorbance_histogram.png, id=120, 1040.688pt x 598.3956pt>
+<absorbance_histogram.png, id=125, 729.927pt x 597.6729pt>
 File: absorbance_histogram.png Graphic file (type png)
 <use absorbance_histogram.png>
-Package pdftex.def Info: absorbance_histogram.png  used on input line 326.
-(pdftex.def)             Requested size: 328.82707pt x 189.07997pt.
-<scree_cum_plot.png, id=122, 1040.688pt x 617.9085pt>
+Package pdftex.def Info: absorbance_histogram.png  used on input line 344.
+(pdftex.def)             Requested size: 328.82707pt x 269.25127pt.
+<scree_cum_plot.png, id=127, 1040.688pt x 617.9085pt>
 File: scree_cum_plot.png Graphic file (type png)
 <use scree_cum_plot.png>
-Package pdftex.def Info: scree_cum_plot.png  used on input line 346.
+Package pdftex.def Info: scree_cum_plot.png  used on input line 364.
 (pdftex.def)             Requested size: 328.82707pt x 195.24562pt.
-<MSE_vs_k.png, id=123, 1040.688pt x 598.3956pt>
+<MSE_vs_k.png, id=128, 1040.688pt x 598.3956pt>
 File: MSE_vs_k.png Graphic file (type png)
 <use MSE_vs_k.png>
-Package pdftex.def Info: MSE_vs_k.png  used on input line 353.
+Package pdftex.def Info: MSE_vs_k.png  used on input line 371.
 (pdftex.def)             Requested size: 328.82707pt x 189.07997pt.
-<mse_vs_components_.png, id=124, 1040.688pt x 598.3956pt>
+<mse_vs_components_.png, id=129, 1040.688pt x 598.3956pt>
 File: mse_vs_components_.png Graphic file (type png)
 <use mse_vs_components_.png>
-Package pdftex.def Info: mse_vs_components_.png  used on input line 360.
+Package pdftex.def Info: mse_vs_components_.png  used on input line 378.
 (pdftex.def)             Requested size: 328.82707pt x 189.07997pt.
-<mse_vs_components2.png, id=125, 722.7pt x 433.62pt>
+<mse_vs_components2.png, id=130, 722.7pt x 433.62pt>
 File: mse_vs_components2.png Graphic file (type png)
 <use mse_vs_components2.png>
-Package pdftex.def Info: mse_vs_components2.png  used on input line 384.
+Package pdftex.def Info: mse_vs_components2.png  used on input line 403.
 (pdftex.def)             Requested size: 328.82707pt x 197.29741pt.
-<e_vs_y_hat.png, id=126, 1040.688pt x 598.3956pt>
+<e_vs_y_hat.png, id=131, 1040.688pt x 598.3956pt>
 File: e_vs_y_hat.png Graphic file (type png)
 <use e_vs_y_hat.png>
-Package pdftex.def Info: e_vs_y_hat.png  used on input line 409.
+Package pdftex.def Info: e_vs_y_hat.png  used on input line 428.
 (pdftex.def)             Requested size: 328.82707pt x 189.07997pt.
+
+Overfull \hbox (12.21584pt too wide) in paragraph at lines 433--434
+[]\OT1/cmr/m/n/12 Hipotez testi i^^Xcin Na-deau & Ben-gio d^^?uzel-tilmi^^Xs t 
+testi [[]] kul-la-na-bi-li-riz. Stan-dart e^^Xsle^^Xstirilmi^^Xs
+ []
+
 
 
 [9]
@@ -619,42 +681,69 @@ Package pdftex.def Info: e_vs_y_hat.png  used on input line 409.
 
 [13 <./e_vs_y_hat.png>]
 
-[14] (./file.aux)
+[14]
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
+nput line 509.
+ (../Nadeau_and_Bengio_corrected_hypothesis_test.py
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10.95> not available
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 1.
+
+
+[15]
+
+[16]) (../cv_kf_cmpnent.py
+
+[17]) (./residual_plot.py
+
+[18]
+
+[19]
+
+[20]
+
+[21{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}])
+
+[22]
+
+[23] (./file.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `file.out' has not changed.
-(rerunfilecheck)             Checksum: D0B6210D61D14A8830457E90F2D1CA30;554.
+(rerunfilecheck)             Checksum: D48CCE6999221A032E31BD9B64208601;656.
  ) 
 Here is how much of TeX's memory you used:
- 14236 strings out of 473197
- 230390 string characters out of 5718605
- 688488 words of memory out of 5000000
- 37250 multiletter control sequences out of 15000+600000
- 573471 words of font info for 89 fonts, out of 8000000 for 9000
+ 17226 strings out of 473197
+ 271053 string characters out of 5718605
+ 1225335 words of memory out of 5000000
+ 39852 multiletter control sequences out of 15000+600000
+ 574274 words of font info for 93 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 79i,15n,93p,1528b,585s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,16n,93p,1528b,2179s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/tex
-mf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts
-/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/
-public/amsfonts/cm/cmmib10.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
-c/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
-nts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
-cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pf
-b></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/
-share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/
-texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive
-/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/share/texlive/texmf
--dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on file.pdf (14 pages, 1017181 bytes).
+mf-dist/fonts/type1/public/amsfonts/cm/cmitt10.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmmib10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/c
+m/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17
+.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></u
+sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texli
+ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts
+/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texmf/fonts/type1/public/
+cm-super/sftt1095.pfb>
+Output written on file.pdf (23 pages, 1114192 bytes).
 PDF statistics:
- 269 PDF objects out of 1000 (max. 8388607)
- 202 compressed objects within 3 object streams
- 73 named destinations out of 1000 (max. 500000)
- 81 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 733 PDF objects out of 1000 (max. 8388607)
+ 647 compressed objects within 7 object streams
+ 415 named destinations out of 1000 (max. 500000)
+ 89 words of extra memory for PDF output out of 10000 (max. 10000000)
 
